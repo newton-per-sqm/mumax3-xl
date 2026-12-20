@@ -26,7 +26,5 @@ export CGO_ENABLED=1 CGO_CFLAGS="-I$CUDA_HOME/include"
 export CGO_LDFLAGS="-L$lib -L$lib/stubs"
 export LD_LIBRARY_PATH="$lib:$lib/stubs:${LD_LIBRARY_PATH:-}"
 "$CUDA_HOME/bin/nvcc" --version
-make -j2 cudakernels CUDA_CC=86
-go build -o "$work/mumax3-xl" ./cmd/mumax3
-test -x "$work/mumax3-xl"
-go test -vet=off -count=1 -v -run '^TestGrainXLScripts$' ./engine
+export CUDA_CC=86
+bash grainxl/region-build.sh "${1:-8}" "$work/mumax3-xl" test

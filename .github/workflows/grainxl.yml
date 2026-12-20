@@ -2,7 +2,7 @@ name: MuMax3 XL
 
 on:
   push:
-    branches: [master]
+    branches: [master, 'feature/material-regions']
   pull_request:
     branches: [master]
   workflow_dispatch:
@@ -37,7 +37,11 @@ jobs:
         run: CGO_ENABLED=1 go test -count=1 -v ./internal/grainxl
 
   cuda:
-    name: CUDA build and MX3 syntax
+    name: CUDA build and MX3 checks (${{ matrix.bits }} bits)
+    strategy:
+      fail-fast: false
+      matrix:
+        bits: [8, 10, 12]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -49,4 +53,4 @@ jobs:
           go-version: '1.25.x'
           cache: false
       - name: Compile MuMax3 XL and parse scripts without executing GPU kernels
-        run: bash grainxl/ci-cuda.sh
+        run: bash grainxl/ci-cuda.sh ${{ matrix.bits }}

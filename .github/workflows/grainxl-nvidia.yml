@@ -2,6 +2,13 @@ name: MuMax3 XL NVIDIA
 
 on:
   workflow_dispatch:
+    inputs:
+      bits:
+        description: Material region bits
+        type: choice
+        required: true
+        default: '8'
+        options: ['8', '10', '12']
 
 permissions:
   contents: read
@@ -13,6 +20,8 @@ jobs:
     if: github.ref == 'refs/heads/master' && github.actor == github.repository_owner && github.triggering_actor == github.actor
     runs-on: [self-hosted, linux, x64, grainxl-nvidia]
     timeout-minutes: 30
+    env:
+      REGION_BITS: ${{ inputs.bits }}
     steps:
       - name: Check NVIDIA device and tools
         run: |
@@ -24,6 +33,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Build for the installed GPU
-        run: bash grainxl/build-linux.sh
-      - name: Execute both MX3 tests and compare the OVF plane to the CPU sum
-        run: bash grainxl/check-linux.sh
+        run: bash grainxl/build-linux.sh "$REGION_BITS"
+      - name: Execute all MX3 tests and compare the OVF plane to the CPU sum
+        run: bash grainxl/check-linux.sh "$REGION_BITS"

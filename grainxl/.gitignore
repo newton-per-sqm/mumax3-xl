@@ -2,3 +2,4 @@ __pycache__/
 *.so
 /mumax3-xl
 *.out/
+/mumax3-xl-r*

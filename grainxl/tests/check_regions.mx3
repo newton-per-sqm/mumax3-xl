@@ -1,0 +1,24 @@
+// Runs in every profile, so the high index is 255, 1023 or 4095.
+SetGridSize(8,8,1)
+SetCellSize(2e-9,2e-9,2e-9)
+lastID := NREGION-1
+DefRegionCell(lastID,3,3,0)
+regions.SetCell(4,3,0,1)
+Expect("single cell",regions.GetCell(3,3,0),lastID,0)
+Expect("adjacent cell",regions.GetCell(4,3,0),1,0)
+Expect("region decode",Sum(regions),NREGION,0)
+Msat = 8e5
+Msat.SetRegion(lastID,1e6)
+Aex = 1e-11
+m = uniform(1,0,0)
+m.SetRegion(lastID,uniform(0,1,0))
+ExpectV("region select",SumVector(m.Region(lastID)),vector(0,1,0),1e-6)
+ExpectV("Msat decode",SumVector(m_full),vector(50400000,1000000,0),5)
+Expect("four bonds",Sum(Edens_exch),20e6,50)
+ext_ScaleExchange(0,lastID,0)
+Expect("remaining bond",Sum(Edens_exch),5e6,50)
+ext_ScaleExchange(1,lastID,0)
+Expect("zero exchange",Sum(Edens_exch),0,50)
+Shift(1)
+Expect("shift",regions.GetCell(4,3,0),lastID,0)
+Expect("shift neighbour",regions.GetCell(5,3,0),1,0)

@@ -15,6 +15,7 @@ func init() {
 }
 
 func Voronoi3d(grainsize float64, startRegion int, numRegions int, inputShape Shape, seed int) {
+	arg("ext_make3dgrains: region range", startRegion >= 0 && startRegion < NREGION && numRegions > 0 && numRegions <= NREGION-startRegion)
 	Refer("Lel2014")
 	SetBusy(true)
 	defer SetBusy(false)
@@ -36,7 +37,7 @@ type tesselation3d struct {
 // Stores location of each Voronoi center
 type center3d struct {
 	x, y, z float64 // center position (m)
-	region  byte    // region for all cells near center
+	region  regionID // region for all cells near center
 }
 
 // Stores location of each cell
@@ -85,7 +86,7 @@ func (t *tesselation3d) makeRandomCenters() {
 		t.centers[p].y = rndCell.y
 		t.centers[p].z = rndCell.z
 		randRegion := t.startRegion + t.rnd.Intn(t.maxRegion)
-		t.centers[p].region = byte(randRegion)
+		t.centers[p].region = checkedRegion(randRegion)
 	}
 }
 

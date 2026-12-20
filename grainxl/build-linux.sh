@@ -17,10 +17,11 @@ if [[ -z "${CUDA_CC:-}" ]]; then
     CUDA_CC=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | sed -n '1s/\.//p')
 fi
 [[ "$CUDA_CC" =~ ^[0-9]+$ ]] || { echo "Set CUDA_CC manually (e.g. 86)." >&2; exit 1; }
-(
-    cd "$src"
-    go test ./internal/grainxl
-    make cudakernels CUDA_CC="$CUDA_CC"
-    go build -o "$here/mumax3-xl" ./cmd/mumax3
-)
-echo "Built $here/mumax3-xl"
+export CUDA_CC
+cd "$src"
+go test ./internal/grainxl
+bits=${1:-8}
+output="$here/mumax3-xl"
+if [[ "$bits" != 8 ]]; then output="$output-r$bits"; fi
+bash grainxl/region-build.sh "$bits" "$output"
+echo "Built $output"

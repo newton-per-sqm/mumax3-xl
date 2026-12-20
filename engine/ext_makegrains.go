@@ -10,6 +10,7 @@ func init() {
 }
 
 func Voronoi(grainsize float64, numRegions, seed int) {
+	arg("ext_makegrains: numRegions", numRegions > 0 && numRegions <= NREGION)
 	Refer("Lel2014")
 	SetBusy(true)
 	defer SetBusy(false)
@@ -34,7 +35,7 @@ type int2 struct{ x, y int }
 // Voronoi center info
 type center struct {
 	x, y   float64 // center position (m)
-	region byte    // region for all cells near center
+	region regionID // region for all cells near center
 }
 
 // nRegion exclusive
@@ -95,7 +96,7 @@ func (t *tesselation) centersInTile(tx, ty int) []center {
 			// random position inside tile
 			c[i].x = x0 + t.rnd.Float64()*t.tilesize
 			c[i].y = y0 + t.rnd.Float64()*t.tilesize
-			c[i].region = byte(t.rnd.Intn(t.maxRegion))
+			c[i].region = checkedRegion(t.rnd.Intn(t.maxRegion))
 		}
 		t.cache[pos] = c
 		return c

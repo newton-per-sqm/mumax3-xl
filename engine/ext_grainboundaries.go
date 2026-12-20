@@ -26,9 +26,9 @@ func ext_grainboundaries(startregion, numgrains, offset int, boundarythickness f
 	cx, cy, cz := cellsize[X], cellsize[Y], cellsize[Z]
 
 	host := r.HostList()
-	orig := make([]byte, len(host))
+	orig := make([]regionID, len(host))
 	copy(orig, host)
-	origArr := reshapeBytes(orig, size)
+	origArr := reshapeRegions(orig, size)
 
 	rx, ry, rz := boundarythickness/cx, boundarythickness/cy, boundarythickness/cz
 	Rx, Ry, Rz := int(rx), int(ry), int(rz)                      // Round down to nearest integer for optimal for loops
@@ -91,7 +91,7 @@ func ext_grainboundaries(startregion, numgrains, offset int, boundarythickness f
 				}
 
 				if isBoundary {
-					host[iz*Ny*Nx+iy*Nx+ix] = byte(reg + offset)
+					host[iz*Ny*Nx+iy*Nx+ix] = checkedRegion(reg + offset)
 				}
 			}
 		}
@@ -99,7 +99,7 @@ func ext_grainboundaries(startregion, numgrains, offset int, boundarythickness f
 
 	// Upload updated host array to GPU
 	r.gpuCache.Upload(host)
-	arr := reshapeBytes(host, size)
+	arr := reshapeRegions(host, size)
 	f := func(x, y, z float64) int {
 		ix := floatToIndex(x, Nx)
 		iy := floatToIndex(y, Ny)
