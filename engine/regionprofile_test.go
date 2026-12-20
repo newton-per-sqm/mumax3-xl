@@ -65,3 +65,22 @@ func TestGrainXLRejectOutOfRange(t *testing.T) {
 		}()
 	}
 }
+
+func TestGrainXLParameterBounds(t *testing.T) {
+	for _, id := range []int{-2, NREGION, 65536} {
+		for _, fn := range []func(){
+			func() { Msat.SetRegionValueGo(id, 1) },
+			func() { Msat.GetRegion(id) },
+			func() { AnisU.SetRegionFn(id, func() [3]float64 { return [3]float64{1} }) },
+		} {
+			func() {
+				defer func() {
+					if _, ok := recover().(UserErr); !ok {
+						t.Errorf("expected a material index error for %d", id)
+					}
+				}()
+				fn()
+			}()
+		}
+	}
+}

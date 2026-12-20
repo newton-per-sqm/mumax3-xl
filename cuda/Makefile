@@ -65,7 +65,7 @@ wrappers: $(WRAPPERS)
 
 
 %_wrapper.go: %.cu cuda2go
-	@ rm -f $(basename $<)*.ptx
+	@ rm -f $(basename $<)_[0-9]*.ptx
 	@ for cc in $(CUDA_CC); do \
 		echo $(NVCC) $(NVCCFLAGS) -arch=compute_$$cc -code=sm_$$cc $< -o $(basename $<)_$$cc.ptx ;\
 		     $(NVCC) $(NVCCFLAGS) -arch=compute_$$cc -code=sm_$$cc $< -o $(basename $<)_$$cc.ptx ;\

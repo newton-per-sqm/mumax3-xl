@@ -89,7 +89,7 @@ func Relax() bool {
 
 	if RelaxTorqueThreshold > 0 {
 		// run as long as the max torque is above threshold. Then increase the accuracy and step more.
-		for !pause {
+		for !pause && WallclockTimer(TimerStart, RelaxWallClockTime) {
 			for (maxTorque() > RelaxTorqueThreshold && !pause) && WallclockTimer(TimerStart, RelaxWallClockTime) {
 				relaxSteps(N)
 			}
@@ -107,7 +107,7 @@ func Relax() bool {
 			MaxErr /= math.Sqrt2
 			relaxSteps(N) // TODO: Play with other values
 			T0, T1 = T1, avgTorque()
-			for T1 < T0 && !pause {
+			for T1 < T0 && !pause && WallclockTimer(TimerStart, RelaxWallClockTime) {
 				relaxSteps(N) // TODO: Play with other values
 				T0, T1 = T1, avgTorque()
 			}
@@ -115,7 +115,7 @@ func Relax() bool {
 	}
 
 	pause = true
-	RelaxConverged = (RelaxTorqueThreshold > 0 && (maxTorque() <= RelaxTorqueThreshold || MaxErr < 1e-9)) || (RelaxTorqueThreshold <= 0 && MaxErr <= 1e-9)
+	RelaxConverged = WallclockTimer(TimerStart, RelaxWallClockTime) && ((RelaxTorqueThreshold > 0 && maxTorque() <= RelaxTorqueThreshold) || (RelaxTorqueThreshold <= 0 && MaxErr <= 1e-9))
 	stepper.Free()
 	return RelaxConverged
 }

@@ -2,7 +2,18 @@ package cu
 
 // This file implements CUDA driver context management
 
-//#include <cuda.h>
+/*
+#include <cuda.h>
+
+// CUDA 13 added optional context parameters. NULL creates a regular context.
+static inline CUresult createContext(CUcontext *ctx, unsigned flags, CUdevice dev) {
+#if CUDA_VERSION >= 13000
+    return cuCtxCreate(ctx, NULL, flags, dev);
+#else
+    return cuCtxCreate(ctx, flags, dev);
+#endif
+}
+*/
 import "C"
 import "unsafe"
 
@@ -12,7 +23,7 @@ type Context uintptr
 // Create a CUDA context.
 func CtxCreate(flags uint, dev Device) Context {
 	var ctx C.CUcontext
-	err := Result(C.cuCtxCreate(&ctx, C.uint(flags), C.CUdevice(dev)))
+	err := Result(C.createContext(&ctx, C.uint(flags), C.CUdevice(dev)))
 	if err != SUCCESS {
 		panic(err)
 	}
