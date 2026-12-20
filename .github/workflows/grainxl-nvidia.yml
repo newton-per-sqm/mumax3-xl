@@ -1,0 +1,29 @@
+name: MuMax3 XL NVIDIA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# For a dedicated, disposable runner only. Never triggered by PRs or pushes.
+jobs:
+  simulation:
+    name: GPU simulation and numerical checks
+    if: github.ref == 'refs/heads/master' && github.actor == github.repository_owner && github.triggering_actor == github.actor
+    runs-on: [self-hosted, linux, x64, grainxl-nvidia]
+    timeout-minutes: 30
+    steps:
+      - name: Check NVIDIA device and tools
+        run: |
+          nvidia-smi --query-gpu=name,compute_cap,driver_version --format=csv
+          nvcc --version
+          go version
+          python3 -c 'import numpy; print(numpy.__version__)'
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build for the installed GPU
+        run: bash grainxl/build-linux.sh
+      - name: Execute both MX3 tests and compare the OVF plane to the CPU sum
+        run: bash grainxl/check-linux.sh

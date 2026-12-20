@@ -6,7 +6,9 @@ This fork of [mumax/3](https://github.com/mumax/3) adds **GrainXL** for independ
 
 [Build and usage guide (German)](grainxl/README.md) · [Example with 4096 grains](grainxl/examples/micromagnet.mx3) · [Standalone field calculator](grainxl/grainxl.py)
 
-The CPU suite passes (`make -C grainxl test`). The Go/CUDA integration still needs hardware validation. From the `grainxl` directory, run `bash build-linux.sh` and `bash check-linux.sh` on a configured NVIDIA system.
+[![MuMax3 XL CI](https://github.com/newton-per-sqm/mumax3-xl/actions/workflows/grainxl.yml/badge.svg)](https://github.com/newton-per-sqm/mumax3-xl/actions/workflows/grainxl.yml)
+
+CI runs the CPU suite and Go bridge, builds the executable with CUDA 12.6 and parses all three MX3 files. GPU execution is separate. On a trusted NVIDIA system, run `bash grainxl/build-linux.sh` and `bash grainxl/check-linux.sh`. See the [GPU test instructions](grainxl/README.md#6-gpu-tests) before using a runner.
 
 ## Upstream MuMax³
 

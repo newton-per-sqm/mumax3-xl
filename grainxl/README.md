@@ -4,7 +4,7 @@ Quellcode-Erweiterung für Linux und separater Streufeldrechner. Zielstand ist
 [MuMax³ 3.12, Commit 6d9d4a0](https://github.com/mumax/3/tree/6d9d4a07bee7ca8501697b28af8a8e9e6014478f).
 Die Erweiterung ergänzt neue Skriptbefehle. Vorhandene Befehle und die 256 Materialregionen bleiben erhalten.
 
-**Prüfstand** – Der C++-Kern und der Python-Zugriff wurden mit GCC 14.2, Python 3 und NumPy 2.3.5 auf Linux getestet. Acht CPU-Tests bestanden. Go/cgo, CUDA, die MX3-Skripte und der gesamte GPU-Build sind hier noch ungetestet. Vor Verwendung der Simulationsergebnisse die mitgelieferten Integrationstests ausführen und für die eigene Geometrie Konvergenz prüfen.
+**Prüfstand** – [GitHub Actions](https://github.com/newton-per-sqm/mumax3-xl/actions/runs/50676675272) hat acht CPU-Tests und den Go/cgo-Test bestanden, die ausführbare Datei mit CUDA 12.6 für Compute Capability 8.6 gebaut und alle drei MX3-Skripte mit dem MuMax-Compiler geprüft. Der Standardlauf verwendet zum Linken eine CUDA-Treiberattrappe. Die numerischen Simulationstests auf einer NVIDIA-GPU sind separat auszuführen.
 
 ## 1. Streufeld mit einer vorhandenen MuMax³-Installation
 
@@ -99,3 +99,18 @@ Der CPU-Kern summiert für einzelne Punkte den Quaderfeldtensor direkt. Für gan
 - `make test` prüft 70.000 IDs, 3D-Körner, anisotrope Zellmaße gegen eine vollständige Suche, direkte Summation gegen FFT über und unter der Probe, unabhängige Gauß-Legendre-Volumenintegration, Fernfeld, Zerlegung eines Quaders und OVF2-Eingabe.
 - `bash build-linux.sh` enthält einen Go/cgo-Test ohne GPU vor dem CUDA-Build.
 - `bash check-linux.sh` startet zusätzlich zwei MX3-Integrationstests und prüft die gespeicherte Ebene. Der homogene Testquader von 64 × 32 × 2 nm³ mit Mz = 800 kA/m muss 10 nm senkrecht über der Mitte seiner Oberseite Bz ≈ 30,873009 mT liefern. Der zweite Test prüft kubische Anisotropie sowie das Aufheben der Austauschenergie und des Austauschfelds für s = 0, wenn jede Zelle ein eigenes Korn bildet.
+
+## 6. GPU-Tests
+
+Für eine lokale Prüfung genügt eine vertrauenswürdige Kopie des Codes auf einem Linux-Rechner mit NVIDIA-GPU und den oben genannten Werkzeugen. Im Hauptverzeichnis ausführen.
+
+```bash
+bash grainxl/build-linux.sh
+bash grainxl/check-linux.sh
+```
+
+Der zweite Befehl prüft die CUDA-Initialisierung, führt `check_grains.mx3` und `check_exchange.mx3` aus und vergleicht die exportierte Streufeldebene an vier Punkten mit der direkten CPU-Summation. Das Beispiel mit 4096 Körnern ist kein Teil dieses kurzen GPU-Tests.
+
+Für Actions ist [MuMax3 XL NVIDIA](../.github/workflows/grainxl-nvidia.yml) ein eigener manueller Workflow. Er läuft ausschließlich für den Kontoinhaber auf `master`. Er erwartet einen separaten Linux-x64-Runner mit den Labels `self-hosted`, `linux`, `x64`, `grainxl-nvidia` und der vollständigen lokalen Bauumgebung. Erst mit verfügbarem Runner über **Actions → MuMax3 XL NVIDIA → Run workflow** starten. Ein wartender Job stellt keine GPU bereit.
+
+**Sicherheit** – GitHub [warnt vor eigenen Runnern an öffentlichen Repositories](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners). Den persönlichen Desktop nicht als Runner am öffentlichen Fork registrieren. Die Einschränkungen dieses Workflows schützen nicht vor anderen Workflows. Für eigene Hardware lokal testen oder eine separate private Kopie unter einem persönlichen Konto mit einem isolierten, kurzlebigen Runner ohne Zugang zu persönlichen Daten, internen Netzen oder dauerhaften Schlüsseln nutzen.
