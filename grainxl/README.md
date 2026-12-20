@@ -2,9 +2,9 @@
 
 Quellcode-Erweiterung für Linux und separater Streufeldrechner. Zielstand ist
 [MuMax³ 3.12, Commit 6d9d4a0](https://github.com/mumax/3/tree/6d9d4a07bee7ca8501697b28af8a8e9e6014478f).
-Die Erweiterung ergänzt neue Skriptbefehle. Vorhandene Befehle und die 256 Materialregionen bleiben erhalten.
+Die Erweiterung ergänzt neue Skriptbefehle. Der Standard unterstützt weiterhin 256 Materialregionen. Optional sind 1.024 und 4.096 Regionen verfügbar.
 
-**Prüfstand** – [GitHub Actions](https://github.com/newton-per-sqm/mumax3-xl/actions/runs/50676675272) hat acht CPU-Tests und den Go/cgo-Test bestanden, die ausführbare Datei mit CUDA 12.6 für Compute Capability 8.6 gebaut und alle drei MX3-Skripte mit dem MuMax-Compiler geprüft. Der Standardlauf verwendet zum Linken eine CUDA-Treiberattrappe. Die numerischen Simulationstests auf einer NVIDIA-GPU sind separat auszuführen.
+[GitHub Actions](https://github.com/newton-per-sqm/mumax3-xl/actions/workflows/grainxl.yml) prüft den CPU-Kern und die Go/cgo-Anbindung. Der Workflow baut alle drei Profile mit CUDA 12.6 für Compute Capability 8.6, prüft die Regionsindizes und übersetzt vier MX3-Skripte. Der Standardlauf verwendet zum Linken eine CUDA-Treiberattrappe. Die numerischen Simulationstests auf einer NVIDIA-GPU sind separat auszuführen.
 
 ## 1. Streufeld mit einer vorhandenen MuMax³-Installation
 
@@ -36,6 +36,32 @@ bash check-linux.sh
 ```
 
 Das Bauskript ermittelt CUDA_HOME über nvcc und CUDA_CC über die erste GPU. Bei Bedarf beide Umgebungsvariablen vorgeben, etwa CUDA_HOME=/opt/cuda und CUDA_CC=86 für Compute Capability 8.6. Die Erweiterung ist bereits in `engine/` und `internal/grainxl/` enthalten. Das Skript legt die ausführbare Datei lokal neben dem Bauskript ab. Es werden keine neuen CUDA-Kernel benötigt.
+
+### Materialregionen
+
+Die Breite wird beim Bauen festgelegt. Die Programme können nebeneinander liegen. Die folgenden Befehle gelten im Verzeichnis `grainxl/`.
+
+| Profil | Bauen | GPU-Test | Programm | IDs | Karte je Zelle | Eine Paar-Tabelle |
+|---|---|---|---|---|---:|---:|
+| 8 Bit | `bash build-linux.sh` | `bash check-linux.sh` | `mumax3-xl` | 0–255 | 1 Byte | 128,5 KiB |
+| 10 Bit | `bash build-linux.sh 10` | `bash check-linux.sh 10` | `mumax3-xl-r10` | 0–1.023 | 2 Byte | 2,002 MiB |
+| 12 Bit | `bash build-linux.sh 12` | `bash check-linux.sh 12` | `mumax3-xl-r12` | 0–4.095 | 2 Byte | 32,008 MiB |
+
+Bei mehr als 256 Materialregionen zuerst 10 Bit wählen. Beide größeren Profile speichern IDs als uint16 und begrenzen den zulässigen Bereich vor der Indizierung. Der Build erzeugt die CUDA-Kernel und Go-Wrapper in einer eigenen temporären Kopie. Die normale Quellkopie bleibt beim 8-Bit-Profil. Der Parameter `NREGION` liefert die Anzahl im aktuell gestarteten Programm.
+
+```go
+// Beispiel im 10- oder 12-Bit-Programm
+SetGridSize(128,128,1)
+SetCellSize(2e-9,2e-9,2e-9)
+DefRegion(700, Circle(100e-9))
+Msat = 800e3
+Msat.SetRegion(700, 1.4e6)
+Print(NREGION)
+```
+
+**Speicherbedarf.** Für N Materialregionen belegt jede symmetrische Float32-Kopplungstabelle 4 × N × (N + 1) / 2 Byte. Normalerweise ist eine Tabelle für Aex aktiv. Mit DMI kommt eine zweite hinzu. Weitere Tabellen können nach Bedarf auf der GPU verbleiben. Der Host hält pro Kopplung drei Arrays, zusammen über alle drei Kopplungen rund 18 MiB bei 10 Bit und 288 MiB bei 12 Bit. Auch die Neuberechnung der Tabellen wächst quadratisch. Eine skalare Parameterkomponente benötigt pro hochgeladener Tabelle 4 × N Byte.
+
+Bei 1.024 × 1.024 × 16 Zellen belegt die Regionskarte 16 MiB im Standard und 32 MiB bei 10 oder 12 Bit. Mit einer Austauschtabelle ergeben sich gegenüber dem Standard etwa 17,88 MiB bzw. 47,88 MiB Mehrbedarf. Das sind Teilbeträge. Magnetisierung, FFT, Solver, GrainXL-Karten, temporäre Kopien und weitere Felder kommen hinzu. Für viele Körner mit unterschiedlichen Kristallachsen allein reicht das Standardprofil. Eine GrainXL-ID wird durch die Profilwahl nicht automatisch zur Materialregion.
 
 ## 3. Körner und Materialparameter
 
@@ -98,7 +124,7 @@ Der CPU-Kern summiert für einzelne Punkte den Quaderfeldtensor direkt. Für gan
 
 - `make test` prüft 70.000 IDs, 3D-Körner, anisotrope Zellmaße gegen eine vollständige Suche, direkte Summation gegen FFT über und unter der Probe, unabhängige Gauß-Legendre-Volumenintegration, Fernfeld, Zerlegung eines Quaders und OVF2-Eingabe.
 - `bash build-linux.sh` enthält einen Go/cgo-Test ohne GPU vor dem CUDA-Build.
-- `bash check-linux.sh` startet zusätzlich zwei MX3-Integrationstests und prüft die gespeicherte Ebene. Der homogene Testquader von 64 × 32 × 2 nm³ mit Mz = 800 kA/m muss 10 nm senkrecht über der Mitte seiner Oberseite Bz ≈ 30,873009 mT liefern. Der zweite Test prüft kubische Anisotropie sowie das Aufheben der Austauschenergie und des Austauschfelds für s = 0, wenn jede Zelle ein eigenes Korn bildet.
+- `bash check-linux.sh` startet zusätzlich drei MX3-Integrationstests und prüft die gespeicherte Ebene. Der homogene Testquader von 64 × 32 × 2 nm³ mit Mz = 800 kA/m muss 10 nm senkrecht über der Mitte seiner Oberseite Bz ≈ 30,873009 mT liefern. Ein weiterer Test prüft kubische Anisotropie sowie das Aufheben der Austauschenergie und des Austauschfelds für s = 0, wenn jede Zelle ein eigenes Korn bildet. Der Regionstest nutzt NREGION−1 und prüft das Auslesen, die Regionsselektion, Msat, Paarwechselwirkungen und das Verschieben der Karte.
 
 ## 6. GPU-Tests
 
@@ -109,8 +135,8 @@ bash grainxl/build-linux.sh
 bash grainxl/check-linux.sh
 ```
 
-Der zweite Befehl prüft die CUDA-Initialisierung, führt `check_grains.mx3` und `check_exchange.mx3` aus und vergleicht die exportierte Streufeldebene an vier Punkten mit der direkten CPU-Summation. Das Beispiel mit 4096 Körnern ist kein Teil dieses kurzen GPU-Tests.
+Der zweite Befehl prüft die CUDA-Initialisierung, führt `check_regions.mx3`, `check_grains.mx3` und `check_exchange.mx3` aus und vergleicht die exportierte Streufeldebene an vier Punkten mit der direkten CPU-Summation. Das Beispiel mit 4096 Körnern ist kein Teil dieses kurzen GPU-Tests.
 
-Für Actions ist [MuMax3 XL NVIDIA](../.github/workflows/grainxl-nvidia.yml) ein eigener manueller Workflow. Er läuft ausschließlich für den Kontoinhaber auf `master`. Er erwartet einen separaten Linux-x64-Runner mit den Labels `self-hosted`, `linux`, `x64`, `grainxl-nvidia` und der vollständigen lokalen Bauumgebung. Erst mit verfügbarem Runner über **Actions → MuMax3 XL NVIDIA → Run workflow** starten. Ein wartender Job stellt keine GPU bereit.
+Für Actions ist [MuMax3 XL NVIDIA](../.github/workflows/grainxl-nvidia.yml) ein eigener manueller Workflow. Er läuft ausschließlich für den Kontoinhaber auf `master`. Er erwartet einen separaten Linux-x64-Runner mit den Labels `self-hosted`, `linux`, `x64`, `grainxl-nvidia` und der vollständigen lokalen Bauumgebung. Erst mit verfügbarem Runner über **Actions → MuMax3 XL NVIDIA → Run workflow** das Profil auswählen und starten. Ein wartender Job stellt keine GPU bereit.
 
 **Sicherheit** – GitHub [warnt vor eigenen Runnern an öffentlichen Repositories](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners). Den persönlichen Desktop nicht als Runner am öffentlichen Fork registrieren. Die Einschränkungen dieses Workflows schützen nicht vor anderen Workflows. Für eigene Hardware lokal testen oder eine separate private Kopie unter einem persönlichen Konto mit einem isolierten, kurzlebigen Runner ohne Zugang zu persönlichen Daten, internen Netzen oder dauerhaften Schlüsseln nutzen.
