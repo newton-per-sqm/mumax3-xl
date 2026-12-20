@@ -1,6 +1,14 @@
 <!-- markdownlint-disable MD033 -->
 
-# mumax³
+# MuMax³ XL
+
+This fork of [mumax/3](https://github.com/mumax/3) adds **GrainXL** for independent 2D and 3D Voronoi grain IDs, per-grain anisotropy, exchange scaling at grain boundaries and external stray fields.
+
+[Build and usage guide (German)](grainxl/README.md) · [Example with 4096 grains](grainxl/examples/micromagnet.mx3) · [Standalone field calculator](grainxl/grainxl.py)
+
+The CPU suite passes (`make -C grainxl test`). The Go/CUDA integration still needs hardware validation. From the `grainxl` directory, run `bash build-linux.sh` and `bash check-linux.sh` on a configured NVIDIA system.
+
+## Upstream MuMax³
 
 **GPU-accelerated micromagnetism.**
 
