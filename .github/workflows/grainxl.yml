@@ -1,0 +1,56 @@
+name: MuMax3 XL
+
+on:
+  push:
+    branches: [master, 'feature/material-regions']
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grainxl-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpu:
+    name: CPU tests and Go bridge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Run numerical and OVF tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python3 -m pip install --only-binary=:all: numpy==2.3.5
+          make -C grainxl test
+      - name: Run cgo integration test
+        run: CGO_ENABLED=1 go test -count=1 -v ./internal/grainxl
+
+  cuda:
+    name: CUDA build and MX3 checks (${{ matrix.bits }} bits)
+    strategy:
+      fail-fast: false
+      matrix:
+        bits: [8, 10, 12]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Compile MuMax3 XL and parse scripts without executing GPU kernels
+        run: bash grainxl/ci-cuda.sh ${{ matrix.bits }}

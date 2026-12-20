@@ -1,0 +1,18 @@
+// Each cell owns one grain. Analytical field at the center of the upper plane.
+SetGridSize(32,16,1)
+SetCellSize(2e-9,2e-9,2e-9)
+Msat = 8e5
+Aex = 1e-11
+m = uniform(0,0,1)
+ext_MakeGrainsXL(512,71)
+Expect("all IDs",Sum(ext_GrainID()),131328,0)
+for i:=1; i<=512; i++ {
+    ext_SetGrainU(i,10000,vector(0,0,1))
+}
+Expect("uniaxial energy density sum",Sum(Edens_custom),-5120000,2)
+ExpectV("uniaxial field",SumVector(B_custom),vector(0,0,12.8),1e-4)
+ext_SetGrainU(512,20000,vector(0,0,1))
+Expect("ID 512",Sum(Edens_custom),-5130000,2)
+ExpectV("prism",ext_StrayPoint(0,0,11e-9),vector(0,0,0.03087300922666),1e-8)
+SaveAs(ext_StrayPlane(10e-9),"B_above_10nm")
+SaveAs(m_full,"Mfull")

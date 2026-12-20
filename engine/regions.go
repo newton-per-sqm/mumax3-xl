@@ -8,13 +8,23 @@ import (
 
 var regions = Regions{info: info{1, "regions", ""}} // global regions map
 
-const NREGION = 256 // maximum number of regions, limited by size of byte.
+type regionID = cuda.RegionID
+
+const NREGION = 1 << cuda.RegionBits
+
+// Check before narrowing. Unused uint16 values would index beyond the LUT.
+func checkedRegion(id int) regionID {
+	if id < 0 || id >= NREGION {
+		panic(UserErr("material index outside [0, NREGION)"))
+	}
+	return regionID(id)
+}
 
 func init() {
-	DeclFunc("DefRegion", DefRegion, "Define a material region with given index (0-255) and shape")
+	DeclFunc("DefRegion", DefRegion, "Define a material region with given index (0 to NREGION-1) and shape")
 	DeclFunc("RedefRegion", RedefRegion, "Reassign all cells with a given region (first argument) to a new region (second argument)")
 	DeclROnly("regions", &regions, "Outputs the region index for each cell")
-	DeclROnly("NREGION", NREGION, "Maximum number of regions (256)")
+	DeclROnly("NREGION", NREGION, "Number of material regions in this build")
 	DeclFunc("DefRegionCell", DefRegionCell, "Set a material region (first argument) in one cell "+
 		"by the index of the cell (last three arguments)")
 }
@@ -41,7 +51,7 @@ func (r *Regions) resize() {
 	}
 }
 
-// Define a region with id (0-255) to be inside the Shape.
+// Define a region with id (0 to NREGION-1) to be inside the Shape.
 func DefRegion(id int, s Shape) {
 	defRegionId(id)
 	f := func(x, y, z float64) int {
@@ -87,7 +97,7 @@ func RedefRegion(startId, endId int) {
 func (r *Regions) render(f func(x, y, z float64) int) {
 	n := Mesh().Size()
 	l := r.HostList() // need to start from previous state
-	arr := reshapeBytes(l, r.Mesh().Size())
+	arr := reshapeRegions(l, r.Mesh().Size())
 
 	for iz := 0; iz < n[Z]; iz++ {
 		for iy := 0; iy < n[Y]; iy++ {
@@ -95,7 +105,7 @@ func (r *Regions) render(f func(x, y, z float64) int) {
 				r := Index2Coord(ix, iy, iz)
 				region := f(r[X], r[Y], r[Z])
 				if region >= 0 {
-					arr[iz][iy][ix] = byte(region)
+					arr[iz][iy][ix] = checkedRegion(region)
 				}
 			}
 		}
@@ -108,13 +118,13 @@ func (r *Regions) redefine(startId, endId int) {
 	// Loop through all cells, if their region ID matches startId, change it to endId
 	n := Mesh().Size()
 	l := r.HostList() // need to start from previous state
-	arr := reshapeBytes(l, r.Mesh().Size())
+	arr := reshapeRegions(l, r.Mesh().Size())
 
 	for iz := 0; iz < n[Z]; iz++ {
 		for iy := 0; iy < n[Y]; iy++ {
 			for ix := 0; ix < n[X]; ix++ {
-				if arr[iz][iy][ix] == byte(startId) {
-					arr[iz][iy][ix] = byte(endId)
+				if arr[iz][iy][ix] == regionID(startId) {
+					arr[iz][iy][ix] = regionID(endId)
 				}
 			}
 		}
@@ -135,12 +145,12 @@ func (r *Regions) get(R data.Vector) int {
 	return 0
 }
 
-func (r *Regions) HostArray() [][][]byte {
-	return reshapeBytes(r.HostList(), r.Mesh().Size())
+func (r *Regions) HostArray() [][][]regionID {
+	return reshapeRegions(r.HostList(), r.Mesh().Size())
 }
 
-func (r *Regions) HostList() []byte {
-	regionsList := make([]byte, r.Mesh().NCell())
+func (r *Regions) HostList() []regionID {
+	regionsList := make([]regionID, r.Mesh().NCell())
 	regions.gpuCache.Download(regionsList)
 	return regionsList
 }
@@ -148,27 +158,27 @@ func (r *Regions) HostList() []byte {
 func DefRegionCell(id int, x, y, z int) {
 	defRegionId(id)
 	index := data.Index(Mesh().Size(), x, y, z)
-	regions.gpuCache.Set(index, byte(id))
+	regions.gpuCache.Set(index, regionID(id))
 }
 
 // Load regions from ovf file, use first component.
-// Regions should be between 0 and 256
+// Regions should be in [0, NREGION)
 func (r *Regions) LoadFile(fname string) {
 	inSlice := LoadFile(fname)
 	n := r.Mesh().Size()
 	inSlice = data.Resample(inSlice, n)
 	inArr := inSlice.Tensors()[0]
 	l := r.HostList()
-	arr := reshapeBytes(l, n)
+	arr := reshapeRegions(l, n)
 
 	for iz := 0; iz < n[Z]; iz++ {
 		for iy := 0; iy < n[Y]; iy++ {
 			for ix := 0; ix < n[X]; ix++ {
 				val := inArr[iz][iy][ix]
-				if val < 0 || val >= NREGION {
+				if !(val >= 0 && val < NREGION) || val != float32(int(val)) {
 					util.Fatal("regions.LoadFile(", fname, "): all values should be between 0 & ", NREGION-1, ", have: ", val)
 				}
-				arr[iz][iy][ix] = byte(val)
+				arr[iz][iy][ix] = regionID(val)
 			}
 		}
 	}
@@ -189,7 +199,7 @@ func (r *Regions) Average() float64 { return r.average()[0] }
 func (r *Regions) SetCell(ix, iy, iz int, region int) {
 	size := Mesh().Size()
 	i := data.Index(size, ix, iy, iz)
-	r.gpuCache.Set(i, byte(region))
+	r.gpuCache.Set(i, checkedRegion(region))
 }
 
 func (r *Regions) GetCell(ix, iy, iz int) int {
@@ -208,7 +218,7 @@ func defRegionId(id int) {
 // normalized volume (0..1) of region.
 // TODO: a tidbit too expensive
 func (r *Regions) volume(region_ int) float64 {
-	region := byte(region_)
+	region := checkedRegion(region_)
 	vol := 0
 	list := r.HostList()
 	for _, reg := range list {
@@ -246,12 +256,12 @@ func (r *Regions) EvalTo(dst *data.Slice) { EvalTo(r, dst) }
 var _ Quantity = &regions
 
 // Re-interpret a contiguous array as a multi-dimensional array of given size.
-func reshapeBytes(array []byte, size [3]int) [][][]byte {
+func reshapeRegions(array []regionID, size [3]int) [][][]regionID {
 	Nx, Ny, Nz := size[X], size[Y], size[Z]
 	util.Argument(Nx*Ny*Nz == len(array))
-	sliced := make([][][]byte, Nz)
+	sliced := make([][][]regionID, Nz)
 	for i := range sliced {
-		sliced[i] = make([][]byte, Ny)
+		sliced[i] = make([][]regionID, Ny)
 	}
 	for i := range sliced {
 		for j := range sliced[i] {
@@ -266,7 +276,7 @@ func (b *Regions) shift(dx int) {
 	r1 := b.Gpu()
 	r2 := cuda.NewBytes(b.Mesh().NCell()) // TODO: somehow recycle
 	defer r2.Free()
-	newreg := byte(0) // new region at edge
+	newreg := regionID(0) // new region at edge
 	cuda.ShiftBytes(r2, r1, b.Mesh(), dx, newreg)
 	r1.Copy(r2)
 
@@ -291,7 +301,7 @@ func (b *Regions) shiftY(dy int) {
 	r1 := b.Gpu()
 	r2 := cuda.NewBytes(b.Mesh().NCell()) // TODO: somehow recycle
 	defer r2.Free()
-	newreg := byte(0) // new region at edge
+	newreg := regionID(0) // new region at edge
 	cuda.ShiftBytesY(r2, r1, b.Mesh(), dy, newreg)
 	r1.Copy(r2)
 

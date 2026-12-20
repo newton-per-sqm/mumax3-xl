@@ -122,7 +122,7 @@ func (m *magnetization) SetRegion(region int, conf Config) {
 	host := m.Buffer().HostCopy()
 	h := host.Vectors()
 	n := m.Mesh().Size()
-	r := byte(region)
+	r := checkedRegion(region)
 
 	regionsArr := regions.HostArray()
 

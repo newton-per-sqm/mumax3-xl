@@ -1,0 +1,27 @@
+SetGridSize(8,8,2)
+SetCellSize(2e-9,2e-9,2e-9)
+Msat = 8e5
+Aex = 1e-11
+m = uniform(1,1,0)
+ext_Make3DGrainsXL(128,71)
+for i:=1; i<=128; i++ {
+    ext_SetGrainC(i,4000,vector(1,0,0),vector(0,1,0))
+}
+Expect("cubic energy density sum",Sum(Edens_custom),128000,2)
+for i:=1; i<=128; i++ {
+    ext_SetGrainU(i,0,vector(0,0,1))
+}
+m = uniform(1,0,0)
+m.SetCell(3,3,0,vector(0,1,0))
+// Five unlike bonds. Each bond adds 2*Aex/dx^2 to the density sum.
+Expect("exchange before scaling",Sum(Edens_exch),25e6,50)
+ext_GrainExchange(0)
+Expect("cancel exchange energy",Sum(Add(Edens_exch,Edens_custom)),0,50)
+Expect("cancel exchange field",Sum(Dot(Add(B_exch,B_custom),Add(B_exch,B_custom))),0,1e-6)
+
+// A time limit must never satisfy the torque criterion.
+EnableDemag = false
+B_ext = vector(0,0,0.1)
+RelaxTorqueThreshold = 1e-8
+RelaxWallClockTime = 1e-12
+ExpectB("relax timeout",Relax(),false)

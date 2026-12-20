@@ -28,7 +28,7 @@ func ext_AllRegionShapes() func(int) Shape {
 			}
 
 			i := data.Index(n, ix, iy, iz)
-			return arr[i] == byte(region)
+			return arr[i] == checkedRegion(region)
 		}
 	}
 }

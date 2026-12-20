@@ -139,6 +139,8 @@ func (p *exchParam) Gpu() cuda.SymmLUT {
 
 // sets the interregion exchange/DMI using a specified value (scale = 0)
 func (p *exchParam) setInter(region1, region2 int, value float64) {
+	checkedRegion(region1)
+	checkedRegion(region2)
 	p.scale[symmidx(region1, region2)] = float32(0.)
 	p.inter[symmidx(region1, region2)] = float32(value)
 	p.invalidate()
@@ -146,6 +148,8 @@ func (p *exchParam) setInter(region1, region2 int, value float64) {
 
 // sets the interregion exchange/DMI by rescaling the harmonic mean (inter = 0)
 func (p *exchParam) setScale(region1, region2 int, scale float64) {
+	checkedRegion(region1)
+	checkedRegion(region2)
 	p.scale[symmidx(region1, region2)] = float32(scale)
 	p.inter[symmidx(region1, region2)] = float32(0.)
 	p.invalidate()

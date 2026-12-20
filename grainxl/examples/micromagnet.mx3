@@ -1,0 +1,25 @@
+// Illustrative parameters, not a calibrated material model.
+// 512 x 256 x 24 nm, 4096 columnar grains, 2 nm lateral cells.
+SetGridSize(256,128,6)
+SetCellSize(2e-9,2e-9,4e-9)
+Msat = 1.4e6
+Aex = 20e-12
+alpha = 0.5
+B_ext = vector(0.3,0,0)
+m = uniform(1,0,0)
+
+ng := 4096
+ext_MakeGrainsXL(ng,12345)
+for i:=1; i<=ng; i++ {
+    axis := vector(randNorm(),randNorm(),randNorm())
+    ext_SetGrainU(i,5e4,axis)
+}
+// Optional correction on bonds crossing a grain boundary.
+ext_GrainExchange(0.85)
+SaveAs(ext_GrainID(),"grainID")
+SaveAs(ext_GrainAxis(),"axis")
+Minimize()
+SaveAs(m_full,"Mfull")
+// Mesh faces at z = +/-12 nm. Probe below the magnet at z = -62 nm.
+SaveAs(ext_StrayPlane(-50e-9),"B_below_50nm")
+Print(ext_StrayPoint(0,0,-62e-9))
