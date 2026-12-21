@@ -1,0 +1,29 @@
+// Odd dimensions, anisotropic cells and three distinct source layers.
+SetGridSize(7,5,3)
+SetCellSize(2e-9,3e-9,4e-9)
+Msat = 1.4e6
+m = RandomMagSeed(23)
+EnableDemag = false
+NoDemagSpins = 1
+B_ext = vector(0.13,0,0)
+SaveAs(m_full,"Mfull")
+ext_SaveStrayPlaneWithGrad(-7e-9,"below")
+SaveAs(ext_StrayGradPlane(-7e-9,0),"dx")
+SaveAs(ext_StrayGradPlane(-7e-9,1),"dy")
+SaveAs(ext_StrayGradPlane(-7e-9,2),"dz")
+Fprintln("points.txt",ext_StrayPoint(2e-9,-3e-9,-13e-9))
+for a:=0; a<3; a++ {
+    Fprintln("points.txt",ext_StrayGradPoint(2e-9,-3e-9,-13e-9,a))
+    Fprintln("points.txt",ext_StrayGradPoint(20e-9,1e-9,0,a))
+    Fprintln("points.txt",ext_StrayGradPoint(0,0,2e-6,a))
+    Fprintln("points.txt",ext_StrayGradPoint(7e-9,7.5e-9,10e-9,a))
+}
+ext_SaveStrayPlaneWithGrad(1e-9,"above")
+m = uniform(0,1,0)
+SaveAs(m_full,"Mnew")
+ext_SaveStrayPlaneWithGrad(1e-9,"updated")
+// Force a new FFT plan and degenerate lateral dimension.
+SetGridSize(1,1,1)
+m = uniform(0,0,1)
+SaveAs(m_full,"Msingle")
+ext_SaveStrayPlaneWithGrad(-2e-6,"far")

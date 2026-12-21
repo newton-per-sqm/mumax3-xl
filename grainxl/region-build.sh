@@ -13,7 +13,8 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 # Include local source changes, excluding binaries and generated kernels.
-tar --exclude=.git --exclude='*.out' --exclude='*.ptx' --exclude='*.tmp' \
+tar --exclude=.git --exclude='./validation-results' \
+    --exclude='*.out' --exclude='*.ptx' --exclude='*.tmp' \
     --exclude='*_wrapper.go' --exclude='cuda2go' --exclude='mumax3-xl*' \
     --exclude='*.so' --exclude='__pycache__' -cf - . | tar -xf - -C "$work"
 cd "$work"

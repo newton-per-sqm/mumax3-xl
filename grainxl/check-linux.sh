@@ -16,4 +16,6 @@ cd "$tmp"
 "$exe" -http="" check_regions.mx3
 "$exe" -http="" check_grains.mx3
 "$exe" -http="" check_exchange.mx3
+"$exe" -http="" check_stray.mx3
 python3 "$here/tests/check_plane.py" "$tmp/check_grains.out"
+python3 "$here/tests/check_stray.py" "$tmp/check_stray.out"

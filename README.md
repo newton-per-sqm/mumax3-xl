@@ -2,7 +2,7 @@
 
 # MuMax³ XL
 
-This fork of [mumax/3](https://github.com/mumax/3) adds **GrainXL** for independent 2D and 3D Voronoi grain IDs, per-grain anisotropy, exchange scaling at grain boundaries and external stray fields.
+This fork of [mumax/3](https://github.com/mumax/3) adds **GrainXL** for independent 2D and 3D Voronoi grain IDs, per-grain anisotropy, exchange scaling at grain boundaries and CUDA calculation of external stray fields and their full gradient tensors.
 
 [Build and usage guide](grainxl/README.md) · [Example with 4096 grains](grainxl/examples/micromagnet.mx3) · [Standalone field calculator](grainxl/grainxl.py)
 
@@ -10,7 +10,7 @@ This fork of [mumax/3](https://github.com/mumax/3) adds **GrainXL** for independ
 
 The default build retains 256 material regions. For 1,024 regions use `bash grainxl/build-linux.sh 10` and `bash grainxl/check-linux.sh 10`. Use `12` for 4,096 regions. [Profile selection and memory cost](grainxl/README.md#material-regions). GrainXL IDs remain independent of this setting.
 
-CI runs the CPU suite and Go bridge, builds all three profiles with CUDA 12.6 and parses all four MX3 files. GPU execution is separate. On a trusted NVIDIA system, run `bash grainxl/build-linux.sh` and `bash grainxl/check-linux.sh`. See the [GPU test instructions](grainxl/README.md#6-gpu-tests) before using a runner.
+CI runs the CPU suite and Go bridge, builds all three profiles with CUDA 12.6 and parses all five MX3 files. GPU execution is separate. On a trusted NVIDIA system, run `bash grainxl/build-linux.sh` and `bash grainxl/check-linux.sh`. See the [GPU test instructions](grainxl/README.md#6-gpu-tests) before using a runner.
 
 ## Upstream MuMax³
 

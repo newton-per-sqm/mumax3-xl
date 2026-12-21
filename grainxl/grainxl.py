@@ -63,6 +63,11 @@ def point(m, cell, xyz):
 
 def read_mfull(path):
     """Single-segment MuMax3 OVF2 (text or binary 4), physical magnetization."""
+    return read_vector(path, "A/m")
+
+
+def read_vector(path, unit):
+    """Read an OVF2 vector with the specified unit, returning (3,z,y,x) and cell."""
     with open(path, "rb") as f:
         if f.readline().strip() != b"# OOMMF OVF 2.0":
             raise ValueError("Expected OVF2")
@@ -74,8 +79,8 @@ def read_mfull(path):
                 break
         if (fields.get("segment count") != "1" or fields.get("valuedim") != "3"
                 or fields.get("meshunit") != "m" or fields.get("meshtype") != "rectangular"
-                or fields.get("valueunits", "").split() != ["A/m"]*3):
-            raise ValueError("Use Save(m_full) with standard MuMax3 OVF2 in A/m")
+                or fields.get("valueunits", "").split() != [unit]*3):
+            raise ValueError(f"Expected a standard MuMax3 OVF2 vector in {unit}")
         nx, ny, nz = (int(fields[c+"nodes"]) for c in "xyz")
         cell = tuple(float(fields[c+"stepsize"]) for c in "xyz")
         n = 3*nx*ny*nz

@@ -43,6 +43,9 @@ endif
 CUDA_VERSION := $(shell $(NVCC) --version | grep "Cuda compilation" | grep -Eo '[+-]?[0-9]+([.][0-9]+)?' | head -n 1)
 
 NVCC_COMPATIBILITY_FLAGS := -std=c++03
+ifneq (,$(filter 13.%,$(CUDA_VERSION)))
+	NVCC_COMPATIBILITY_FLAGS := -std=c++17
+endif
 ifneq (,$(filter 7.0 7.5 8.0,$(CUDA_VERSION)))
 	NVCC_COMPATIBILITY_FLAGS :=
 endif
@@ -62,6 +65,8 @@ all: wrappers
 
 
 wrappers: $(WRAPPERS)
+
+straykernel_wrapper.go straypoint_wrapper.go: stray.h
 
 
 %_wrapper.go: %.cu cuda2go

@@ -94,7 +94,12 @@ func typemap(ctype string) string {
 	panic(fmt.Errorf("unsupported cuda type: %v", ctype))
 }
 
-var tm = map[string]string{"region_t*": "unsafe.Pointer", "region_t": "RegionID", "float*": "unsafe.Pointer", "float": "float32", "int": "int", "uint8_t*": "unsafe.Pointer", "uint8_t": "byte"}
+var tm = map[string]string{
+	"region_t*": "unsafe.Pointer", "region_t": "RegionID",
+	"float*": "unsafe.Pointer", "float": "float32",
+	"double*": "unsafe.Pointer", "double": "float64",
+	"uint8_t*": "unsafe.Pointer", "uint8_t": "byte", "int": "int",
+}
 
 // template data
 type Kernel struct {
@@ -238,7 +243,8 @@ func filterptx(fname string) string {
 	for err != io.EOF {
 		util.PanicErr(err)
 		if !bytes.HasPrefix(line, []byte("//")) && !bytes.HasPrefix(line, []byte("	.file")) {
-			out.Write(line)
+			out.Write(bytes.TrimRight(line, " \t\r\n"))
+			out.WriteByte('\n')
 		}
 		line, err = in.ReadBytes('\n')
 	}
