@@ -20,8 +20,6 @@ func init() {
     DeclFunc("ext_SetGrainU", gxU, "Uniaxial grain (ID, Ku1, axis)")
     DeclFunc("ext_SetGrainC", gxC, "Cubic grain (ID, Kc1, axis1, axis2)")
     DeclFunc("ext_GrainExchange", gxExchange, "Scale exchange across grain boundaries, once after setting material parameters")
-    DeclFunc("ext_StrayPoint", gxPoint, "External B in T at (x,y,z) in m from mesh center")
-    DeclFunc("ext_StrayPlane", gxPlane, "External B in T, signed distance from upper (+) or lower (-) mesh face in m")
 }
 
 func gxGrid() grainxl.Grid {
@@ -252,33 +250,4 @@ func gxAddLinks(dst *data.Slice) {
             cuda.Add(b,b,tmp)
         }
     }
-}
-
-// Read-only external field. No term is added to B_eff.
-func gxPoint(x,y,z float64) data.Vector {
-    g := gxGrid()
-    m := gxHost(M_full)
-    defer m.Free()
-    return data.Vector(g.Point(m.Host(),x,y,z))
-}
-
-type gxObserver struct { gap float64 }
-func gxPlane(gap float64) Quantity {
-    arg("GrainXL: gap must be finite and nonzero", gap!=0 && !math.IsInf(gap,0) && !math.IsNaN(gap))
-    return gxObserver{gap}
-}
-func (q gxObserver) NComp() int { return 3 }
-func (q gxObserver) Name() string { return "B_stray" }
-func (q gxObserver) Unit() string { return "T" }
-func (q gxObserver) Mesh() *data.Mesh {
-    g := gxGrid()
-    return data.NewMesh(g.N[0],g.N[1],1,g.D[0],g.D[1],g.D[2])
-}
-func (q gxObserver) EvalTo(dst *data.Slice) {
-    m := gxHost(M_full)
-    defer m.Free()
-    b := data.NewSlice(3,q.Mesh().Size())
-    defer b.Free()
-    gxGrid().Plane(m.Host(),q.gap,b.Host())
-    data.Copy(dst,b)
 }

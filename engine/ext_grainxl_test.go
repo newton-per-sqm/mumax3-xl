@@ -11,6 +11,7 @@ func TestGrainXLScripts(t *testing.T) {
 	for _, path := range []string{
 		"../grainxl/tests/check_regions.mx3",
 		"../grainxl/tests/check_grains.mx3",
+		"../grainxl/tests/check_stray.mx3",
 		"../grainxl/tests/check_exchange.mx3",
 		"../grainxl/examples/micromagnet.mx3",
 	} {

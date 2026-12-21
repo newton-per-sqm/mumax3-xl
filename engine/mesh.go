@@ -82,6 +82,8 @@ func SetMesh(Nx, Ny, Nz int, cellSizeX, cellSizeY, cellSizeZ float64, pbcx, pbcy
 		conv_ = nil
 		mfmconv_.Free()
 		mfmconv_ = nil
+		strayConv.Free()
+		strayConv = nil
 		cuda.FreeBuffers()
 
 		// resize everything

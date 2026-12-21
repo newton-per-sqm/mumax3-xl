@@ -60,7 +60,12 @@ func Save(q Quantity) {
 
 // Save under given file name (transparent async I/O).
 func SaveAs(q Quantity, fname string) {
+	buffer := ValueOf(q)
+	defer cuda.Recycle(buffer)
+	saveBuffer(q, fname, buffer)
+}
 
+func saveBuffer(q Quantity, fname string, buffer *data.Slice) {
 	if !strings.HasPrefix(fname, OD()) {
 		fname = OD() + fname // don't clean, turns http:// in http:/
 	}
@@ -68,8 +73,6 @@ func SaveAs(q Quantity, fname string) {
 	if path.Ext(fname) == "" {
 		fname += ("." + StringFromOutputFormat[outputFormat])
 	}
-	buffer := ValueOf(q) // TODO: check and optimize for Buffer()
-	defer cuda.Recycle(buffer)
 	info := data.Meta{Time: Time, Name: NameOf(q), Unit: UnitOf(q), CellSize: MeshOf(q).CellSize()}
 	data := buffer.HostCopy() // must be copy (async io)
 	queOutput(func() { saveAs_sync(fname, data, info, outputFormat) })
