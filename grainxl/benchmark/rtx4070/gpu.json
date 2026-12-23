@@ -1,0 +1,1243 @@
+{
+  "started_utc": "2026-12-23T14:01:25.117651+00:00",
+  "warmups": 3,
+  "repeats": 9,
+  "reserve_mib": 4096,
+  "tolerance": 3e-06,
+  "modes": ["B", "G", "joint", "split", "separate"],
+  "cases": {
+    "7x5x3": {
+      "B": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.0022239,
+        "first": {"upload_s": 2.17e-05, "compute_s": 0.001102911, "download_s": 3.62e-05, "total_s": 0.001160811},
+        "samples": [
+          {"upload_s": 1.822e-05, "compute_s": 0.00014949, "download_s": 1.903e-05, "total_s": 0.00018674},
+          {"upload_s": 1.743e-05, "compute_s": 0.00014941, "download_s": 1.914e-05, "total_s": 0.00018598},
+          {"upload_s": 1.771e-05, "compute_s": 0.00014927, "download_s": 2.065e-05, "total_s": 0.00018763},
+          {"upload_s": 1.727e-05, "compute_s": 0.00014946, "download_s": 1.92e-05, "total_s": 0.00018593},
+          {"upload_s": 1.632e-05, "compute_s": 0.00014903, "download_s": 2.04e-05, "total_s": 0.00018575},
+          {"upload_s": 1.688e-05, "compute_s": 0.00014919, "download_s": 1.848e-05, "total_s": 0.00018455},
+          {"upload_s": 1.627e-05, "compute_s": 0.00014952, "download_s": 1.934e-05, "total_s": 0.00018513},
+          {"upload_s": 1.762e-05, "compute_s": 0.00015141, "download_s": 1.927e-05, "total_s": 0.0001883},
+          {"upload_s": 1.668e-05, "compute_s": 0.00015023, "download_s": 1.976e-05, "total_s": 0.00018667}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920],
+        "process_mib": 166,
+        "sha256": "73dd25739f593d8c7d970fad0f58ff88eedaa269177e45a7e360143db670f908",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 34, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 7.450580596923828e-09, "peak": 0.047890324145555496, "max_over_peak": 1.5557590661276168e-07, "relative_l2": 1.3510307732049564e-07, "component_max_abs": [3.725290298461914e-09, 5.587935447692871e-09, 7.450580596923828e-09]},
+          "passed": true
+        }
+      },
+      "G": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00213668,
+        "first": {"upload_s": 2.188e-05, "compute_s": 0.00095168, "download_s": 6.361e-05, "total_s": 0.00103717},
+        "samples": [
+          {"upload_s": 1.648e-05, "compute_s": 0.000165061, "download_s": 5.283e-05, "total_s": 0.000234371},
+          {"upload_s": 1.626e-05, "compute_s": 0.00016477, "download_s": 5.218e-05, "total_s": 0.00023321},
+          {"upload_s": 1.633e-05, "compute_s": 0.00016436, "download_s": 5.309e-05, "total_s": 0.00023378},
+          {"upload_s": 1.855e-05, "compute_s": 0.00016441, "download_s": 5.367e-05, "total_s": 0.00023663},
+          {"upload_s": 1.597e-05, "compute_s": 0.0001645, "download_s": 5.211e-05, "total_s": 0.00023258},
+          {"upload_s": 1.672e-05, "compute_s": 0.00017286, "download_s": 5.477e-05, "total_s": 0.00024435},
+          {"upload_s": 1.619e-05, "compute_s": 0.0001645, "download_s": 5.275e-05, "total_s": 0.00023344},
+          {"upload_s": 1.581e-05, "compute_s": 0.00016506, "download_s": 5.408e-05, "total_s": 0.00023495},
+          {"upload_s": 1.559e-05, "compute_s": 0.0001649, "download_s": 5.231e-05, "total_s": 0.0002328}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920],
+        "process_mib": 166,
+        "sha256": "73dd25739f593d8c7d970fad0f58ff88eedaa269177e45a7e360143db670f908",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 34, "desktop_clients": 2},
+        "accuracy": {
+          "G": {
+            "max_abs": 1.2791200075298548,
+            "peak": 13036106.403202778,
+            "max_over_peak": 9.812132303673082e-08,
+            "relative_l2": 8.718886070023041e-08,
+            "component_max_abs": [[0.7860236894339323, 0.4749963036738336, 1.2791200075298548], [0.4749963036738336, 0.7678465163335204, 0.7972052935510874], [1.2791200075298548, 0.7972052935510874, 1.2570173349231482]]
+          },
+          "trace_over_peak": 3.835501065541759e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "joint": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00214813,
+        "first": {"upload_s": 2.054e-05, "compute_s": 0.001508591, "download_s": 9.336e-05, "total_s": 0.001622491},
+        "samples": [
+          {"upload_s": 1.682e-05, "compute_s": 0.00022631, "download_s": 7.306e-05, "total_s": 0.00031619},
+          {"upload_s": 1.689e-05, "compute_s": 0.00023574, "download_s": 7.094e-05, "total_s": 0.00032357},
+          {"upload_s": 1.638e-05, "compute_s": 0.00022693, "download_s": 6.964e-05, "total_s": 0.00031295},
+          {"upload_s": 1.594e-05, "compute_s": 0.00022598, "download_s": 7.159e-05, "total_s": 0.00031351},
+          {"upload_s": 1.623e-05, "compute_s": 0.00022583, "download_s": 7.052e-05, "total_s": 0.00031258},
+          {"upload_s": 1.609e-05, "compute_s": 0.00022946, "download_s": 7.082e-05, "total_s": 0.00031637},
+          {"upload_s": 1.663e-05, "compute_s": 0.00023013, "download_s": 7.498e-05, "total_s": 0.00032174},
+          {"upload_s": 1.907e-05, "compute_s": 0.0002264, "download_s": 7.408e-05, "total_s": 0.00031955},
+          {"upload_s": 1.618e-05, "compute_s": 0.000225961, "download_s": 7.578e-05, "total_s": 0.000317921}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920],
+        "process_mib": 166,
+        "sha256": "73dd25739f593d8c7d970fad0f58ff88eedaa269177e45a7e360143db670f908",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 34, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 7.450580596923828e-09, "peak": 0.047890324145555496, "max_over_peak": 1.5557590661276168e-07, "relative_l2": 1.3510307732049564e-07, "component_max_abs": [3.725290298461914e-09, 5.587935447692871e-09, 7.450580596923828e-09]},
+          "G": {
+            "max_abs": 1.2791200075298548,
+            "peak": 13036106.403202778,
+            "max_over_peak": 9.812132303673082e-08,
+            "relative_l2": 8.718886070023041e-08,
+            "component_max_abs": [[0.7860236894339323, 0.4749963036738336, 1.2791200075298548], [0.4749963036738336, 0.7678465163335204, 0.7972052935510874], [1.2791200075298548, 0.7972052935510874, 1.2570173349231482]]
+          },
+          "trace_over_peak": 3.835501065541759e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "split": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00248616,
+        "first": {"upload_s": 2.228e-05, "compute_s": 0.00164518, "download_s": 8.174e-05, "total_s": 0.0017492},
+        "samples": [
+          {"upload_s": 1.614e-05, "compute_s": 0.00026041, "download_s": 7.119e-05, "total_s": 0.00034774},
+          {"upload_s": 2.666e-05, "compute_s": 0.000260661, "download_s": 7.137e-05, "total_s": 0.000358691},
+          {"upload_s": 1.632e-05, "compute_s": 0.00026113, "download_s": 7.094e-05, "total_s": 0.00034839},
+          {"upload_s": 1.603e-05, "compute_s": 0.00025995, "download_s": 6.969e-05, "total_s": 0.00034567},
+          {"upload_s": 1.543e-05, "compute_s": 0.00026176, "download_s": 7.009e-05, "total_s": 0.00034728},
+          {"upload_s": 1.622e-05, "compute_s": 0.00026069, "download_s": 6.94e-05, "total_s": 0.00034631},
+          {"upload_s": 1.61e-05, "compute_s": 0.00025991, "download_s": 7.023e-05, "total_s": 0.00034624},
+          {"upload_s": 1.666e-05, "compute_s": 0.00026115, "download_s": 7.049e-05, "total_s": 0.0003483},
+          {"upload_s": 1.593e-05, "compute_s": 0.00026093, "download_s": 7.071e-05, "total_s": 0.00034757}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920],
+        "process_mib": 166,
+        "sha256": "73dd25739f593d8c7d970fad0f58ff88eedaa269177e45a7e360143db670f908",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 34, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 7.450580596923828e-09, "peak": 0.047890324145555496, "max_over_peak": 1.5557590661276168e-07, "relative_l2": 1.3510307732049564e-07, "component_max_abs": [3.725290298461914e-09, 5.587935447692871e-09, 7.450580596923828e-09]},
+          "G": {
+            "max_abs": 1.2791200075298548,
+            "peak": 13036106.403202778,
+            "max_over_peak": 9.812132303673082e-08,
+            "relative_l2": 8.718886070023041e-08,
+            "component_max_abs": [[0.7860236894339323, 0.4749963036738336, 1.2791200075298548], [0.4749963036738336, 0.7678465163335204, 0.7972052935510874], [1.2791200075298548, 0.7972052935510874, 1.2570173349231482]]
+          },
+          "trace_over_peak": 3.835501065541759e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.0478903204202652, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.0, "peak": 13036106.0, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]},
+          "trace_over_peak": 3.8355011841726354e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "separate": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00158402,
+        "first": {"upload_s": 2.07e-05, "compute_s": 0.00157963, "download_s": 7.244e-05, "total_s": 0.00167277},
+        "samples": [
+          {"upload_s": 1.437e-05, "compute_s": 0.00040198, "download_s": 6.158e-05, "total_s": 0.00047793},
+          {"upload_s": 1.414e-05, "compute_s": 0.00039764, "download_s": 6.274e-05, "total_s": 0.00047452},
+          {"upload_s": 1.391e-05, "compute_s": 0.000397861, "download_s": 6.142e-05, "total_s": 0.000473191},
+          {"upload_s": 2.115e-05, "compute_s": 0.00040545, "download_s": 6.445e-05, "total_s": 0.00049105},
+          {"upload_s": 1.501e-05, "compute_s": 0.00039952, "download_s": 6.537e-05, "total_s": 0.0004799},
+          {"upload_s": 1.433e-05, "compute_s": 0.00040033, "download_s": 6.306e-05, "total_s": 0.00047772},
+          {"upload_s": 1.396e-05, "compute_s": 0.00039877, "download_s": 6.173e-05, "total_s": 0.00047446},
+          {"upload_s": 1.366e-05, "compute_s": 0.00039842, "download_s": 6.108e-05, "total_s": 0.00047316},
+          {"upload_s": 1.392e-05, "compute_s": 0.00039871, "download_s": 6.255e-05, "total_s": 0.00047518}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920, 9820241920],
+        "process_mib": 166,
+        "sha256": "73dd25739f593d8c7d970fad0f58ff88eedaa269177e45a7e360143db670f908",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 34, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 7.450580596923828e-09, "peak": 0.047890324145555496, "max_over_peak": 1.5557590661276168e-07, "relative_l2": 1.3510307732049564e-07, "component_max_abs": [3.725290298461914e-09, 5.587935447692871e-09, 7.450580596923828e-09]},
+          "G": {
+            "max_abs": 1.5956508070230484,
+            "peak": 13036106.403202778,
+            "max_over_peak": 1.224024074113894e-07,
+            "relative_l2": 9.36171936520487e-08,
+            "component_max_abs": [[0.7860236894339323, 0.4749963036738336, 1.2791200075298548], [0.4749963036738336, 0.7678465163335204, 0.7972052935510874], [1.2791200075298548, 0.7972052935510874, 1.5956508070230484]]
+          },
+          "trace_over_peak": 1.3424253729396157e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.0478903204202652, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 2.0, "peak": 13036106.0, "max_over_peak": 1.5342004736690542e-07, "relative_l2": 6.384617570022387e-08, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 2.0]]},
+          "trace_over_peak": 1.3424254144604225e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "128x128x1": {
+      "B": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.001689751,
+        "first": {"upload_s": 7.033e-05, "compute_s": 0.00155169, "download_s": 4.598e-05, "total_s": 0.001668},
+        "samples": [
+          {"upload_s": 4.407e-05, "compute_s": 6.732e-05, "download_s": 3.244e-05, "total_s": 0.00014383},
+          {"upload_s": 5.025e-05, "compute_s": 7.544e-05, "download_s": 3.306e-05, "total_s": 0.00015875},
+          {"upload_s": 4.626e-05, "compute_s": 6.86e-05, "download_s": 3.549e-05, "total_s": 0.00015035},
+          {"upload_s": 4.895e-05, "compute_s": 6.775e-05, "download_s": 3.273e-05, "total_s": 0.00014943},
+          {"upload_s": 4.382e-05, "compute_s": 6.718e-05, "download_s": 3.282e-05, "total_s": 0.00014382},
+          {"upload_s": 4.61e-05, "compute_s": 6.766e-05, "download_s": 3.212e-05, "total_s": 0.00014588},
+          {"upload_s": 4.761e-05, "compute_s": 6.7391e-05, "download_s": 3.314e-05, "total_s": 0.000148141},
+          {"upload_s": 4.367e-05, "compute_s": 6.732e-05, "download_s": 3.256e-05, "total_s": 0.00014355},
+          {"upload_s": 4.748e-05, "compute_s": 7.555e-05, "download_s": 3.207e-05, "total_s": 0.0001551}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9816047616, 9816047616, 9816047616, 9816047616, 9816047616, 9816047616, 9816047616, 9816047616, 9816047616, 9816047616, 9816047616, 9816047616],
+        "process_mib": 170,
+        "sha256": "98fb3667fa6553abf60e476dd0a007ded3d0ffffe92f47bd5616d5d850394aeb",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 34, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 2.9103830456733704e-10, "peak": 0.0006086754729039967, "max_over_peak": 4.781502089755489e-07, "relative_l2": 3.0736406670824596e-07, "component_max_abs": [2.3283064365386963e-10, 1.4551915228366852e-10, 2.9103830456733704e-10]},
+          "passed": true
+        }
+      },
+      "G": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00155014,
+        "first": {"upload_s": 5.046e-05, "compute_s": 0.001425261, "download_s": 0.00010797, "total_s": 0.001583691},
+        "samples": [
+          {"upload_s": 4.978e-05, "compute_s": 0.00010187, "download_s": 0.0001016, "total_s": 0.00025325},
+          {"upload_s": 4.455e-05, "compute_s": 0.00010201, "download_s": 9.376e-05, "total_s": 0.00024032},
+          {"upload_s": 4.85e-05, "compute_s": 0.00010147, "download_s": 9.41e-05, "total_s": 0.00024407},
+          {"upload_s": 4.433e-05, "compute_s": 0.00010177, "download_s": 9.333e-05, "total_s": 0.00023943},
+          {"upload_s": 4.414e-05, "compute_s": 0.00010421, "download_s": 9.379e-05, "total_s": 0.00024214},
+          {"upload_s": 5.295e-05, "compute_s": 0.00010643, "download_s": 9.397e-05, "total_s": 0.00025335},
+          {"upload_s": 5.143e-05, "compute_s": 0.00010179, "download_s": 9.209e-05, "total_s": 0.00024531},
+          {"upload_s": 4.678e-05, "compute_s": 0.00010777, "download_s": 9.422e-05, "total_s": 0.00024877},
+          {"upload_s": 4.421e-05, "compute_s": 0.00010232, "download_s": 9.083e-05, "total_s": 0.00023736}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464],
+        "process_mib": 172,
+        "sha256": "98fb3667fa6553abf60e476dd0a007ded3d0ffffe92f47bd5616d5d850394aeb",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 35, "desktop_clients": 2},
+        "accuracy": {
+          "G": {
+            "max_abs": 0.01629969003261067,
+            "peak": 32294.38134630495,
+            "max_over_peak": 5.047221638285275e-07,
+            "relative_l2": 3.225630180460065e-07,
+            "component_max_abs": [[0.009626831921195844, 0.005695698862837162, 0.011182331258169143], [0.005695698862837162, 0.007111568664186052, 0.009709814381494652], [0.011182331258169143, 0.009709814381494652, 0.01629969003261067]]
+          },
+          "trace_over_peak": 3.023939333371798e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "joint": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00151203,
+        "first": {"upload_s": 5.136e-05, "compute_s": 0.002630191, "download_s": 0.0001376, "total_s": 0.002819151},
+        "samples": [
+          {"upload_s": 4.64e-05, "compute_s": 0.00014524, "download_s": 0.00012138, "total_s": 0.00031302},
+          {"upload_s": 4.244e-05, "compute_s": 0.00014466, "download_s": 0.00012748, "total_s": 0.00031458},
+          {"upload_s": 4.407e-05, "compute_s": 0.00015057, "download_s": 0.00012409, "total_s": 0.00031873},
+          {"upload_s": 4.163e-05, "compute_s": 0.00014453, "download_s": 0.00012103, "total_s": 0.00030719},
+          {"upload_s": 4.927e-05, "compute_s": 0.00014743, "download_s": 0.0001225, "total_s": 0.0003192},
+          {"upload_s": 4.428e-05, "compute_s": 0.00014938, "download_s": 0.00012207, "total_s": 0.00031573},
+          {"upload_s": 4.478e-05, "compute_s": 0.00014398, "download_s": 0.000121641, "total_s": 0.000310401},
+          {"upload_s": 5.43e-05, "compute_s": 0.00014539, "download_s": 0.00012457, "total_s": 0.00032426},
+          {"upload_s": 5.137e-05, "compute_s": 0.00014492, "download_s": 0.00012189, "total_s": 0.00031818}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9811853312, 9811853312, 9811853312, 9811853312, 9811853312, 9811853312, 9811853312, 9811853312, 9811853312, 9811853312, 9811853312, 9811853312],
+        "process_mib": 174,
+        "sha256": "98fb3667fa6553abf60e476dd0a007ded3d0ffffe92f47bd5616d5d850394aeb",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 35, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 2.9103830456733704e-10, "peak": 0.0006086754729039967, "max_over_peak": 4.781502089755489e-07, "relative_l2": 3.0736406670824596e-07, "component_max_abs": [2.3283064365386963e-10, 1.4551915228366852e-10, 2.9103830456733704e-10]},
+          "G": {
+            "max_abs": 0.01629969003261067,
+            "peak": 32294.38134630495,
+            "max_over_peak": 5.047221638285275e-07,
+            "relative_l2": 3.225630180460065e-07,
+            "component_max_abs": [[0.009626831921195844, 0.005695698862837162, 0.011182331258169143], [0.005695698862837162, 0.007111568664186052, 0.009709814381494652], [0.011182331258169143, 0.009709814381494652, 0.01629969003261067]]
+          },
+          "trace_over_peak": 3.023939333371798e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "split": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00151465,
+        "first": {"upload_s": 5.731e-05, "compute_s": 0.00259911, "download_s": 0.000135811, "total_s": 0.002792231},
+        "samples": [
+          {"upload_s": 4.609e-05, "compute_s": 0.00016202, "download_s": 0.0001221, "total_s": 0.00033021},
+          {"upload_s": 5.044e-05, "compute_s": 0.00022564, "download_s": 0.00012321, "total_s": 0.00039929},
+          {"upload_s": 4.651e-05, "compute_s": 0.00016365, "download_s": 0.00012198, "total_s": 0.00033214},
+          {"upload_s": 4.941e-05, "compute_s": 0.00016289, "download_s": 0.00012112, "total_s": 0.00033342},
+          {"upload_s": 4.626e-05, "compute_s": 0.00016249, "download_s": 0.00012232, "total_s": 0.00033107},
+          {"upload_s": 4.872e-05, "compute_s": 0.00016227, "download_s": 0.00012483, "total_s": 0.00033582},
+          {"upload_s": 4.785e-05, "compute_s": 0.00016284, "download_s": 0.00012494, "total_s": 0.00033563},
+          {"upload_s": 4.939e-05, "compute_s": 0.00016579, "download_s": 0.0001217, "total_s": 0.00033688},
+          {"upload_s": 4.353e-05, "compute_s": 0.00016659, "download_s": 0.00012697, "total_s": 0.00033709}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464],
+        "process_mib": 172,
+        "sha256": "98fb3667fa6553abf60e476dd0a007ded3d0ffffe92f47bd5616d5d850394aeb",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 35, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 2.9103830456733704e-10, "peak": 0.0006086754729039967, "max_over_peak": 4.781502089755489e-07, "relative_l2": 3.0736406670824596e-07, "component_max_abs": [2.3283064365386963e-10, 1.4551915228366852e-10, 2.9103830456733704e-10]},
+          "G": {
+            "max_abs": 0.01629969003261067,
+            "peak": 32294.38134630495,
+            "max_over_peak": 5.047221638285275e-07,
+            "relative_l2": 3.225630180460065e-07,
+            "component_max_abs": [[0.009626831921195844, 0.005695698862837162, 0.011182331258169143], [0.005695698862837162, 0.007111568664186052, 0.009709814381494652], [0.011182331258169143, 0.009709814381494652, 0.01629969003261067]]
+          },
+          "trace_over_peak": 3.023939333371798e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.0006086753564886749, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.0, "peak": 32294.375, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]},
+          "trace_over_peak": 3.023939927618974e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "separate": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00151881,
+        "first": {"upload_s": 5.144e-05, "compute_s": 0.00282775, "download_s": 0.00013684, "total_s": 0.00301603},
+        "samples": [
+          {"upload_s": 4.696e-05, "compute_s": 0.00025335, "download_s": 0.00012288, "total_s": 0.00042319},
+          {"upload_s": 4.578e-05, "compute_s": 0.00025235, "download_s": 0.00012284, "total_s": 0.00042097},
+          {"upload_s": 4.706e-05, "compute_s": 0.000252381, "download_s": 0.0001229, "total_s": 0.000422341},
+          {"upload_s": 4.792e-05, "compute_s": 0.00025248, "download_s": 0.00012347, "total_s": 0.00042387},
+          {"upload_s": 4.736e-05, "compute_s": 0.00025283, "download_s": 0.0001225, "total_s": 0.00042269},
+          {"upload_s": 4.86e-05, "compute_s": 0.00025292, "download_s": 0.0001223, "total_s": 0.00042382},
+          {"upload_s": 4.473e-05, "compute_s": 0.0002526, "download_s": 0.00012207, "total_s": 0.0004194},
+          {"upload_s": 4.825e-05, "compute_s": 0.00025273, "download_s": 0.00012294, "total_s": 0.00042392},
+          {"upload_s": 5.037e-05, "compute_s": 0.00025256, "download_s": 0.00012231, "total_s": 0.00042524}
+        ],
+        "free_bytes": [9832824832, 9820241920, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464, 9813950464],
+        "process_mib": 172,
+        "sha256": "98fb3667fa6553abf60e476dd0a007ded3d0ffffe92f47bd5616d5d850394aeb",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 35, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 2.9103830456733704e-10, "peak": 0.0006086754729039967, "max_over_peak": 4.781502089755489e-07, "relative_l2": 3.0736406670824596e-07, "component_max_abs": [2.3283064365386963e-10, 1.4551915228366852e-10, 2.9103830456733704e-10]},
+          "G": {
+            "max_abs": 0.014932209822291043,
+            "peak": 32294.38134630495,
+            "max_over_peak": 4.623779493456546e-07,
+            "relative_l2": 3.2271236555781997e-07,
+            "component_max_abs": [[0.009626831921195844, 0.005695698862837162, 0.011182331258169143], [0.005695698862837162, 0.007111568664186052, 0.009709814381494652], [0.011182331258169143, 0.009709814381494652, 0.014932209822291043]]
+          },
+          "trace_over_peak": 2.1167575333602583e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.0006086753564886749, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.0078125, "peak": 32294.375, "max_over_peak": 2.419151942095179e-07, "relative_l2": 7.729580046876703e-08, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0078125]]},
+          "trace_over_peak": 2.1167579493332818e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "128x128x8": {
+      "B": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00152347,
+        "first": {"upload_s": 0.00016268, "compute_s": 0.010245522, "download_s": 4.672e-05, "total_s": 0.010454922},
+        "samples": [
+          {"upload_s": 0.00013235, "compute_s": 0.00034281, "download_s": 4.418e-05, "total_s": 0.00051934},
+          {"upload_s": 0.000140501, "compute_s": 0.00033917, "download_s": 4.407e-05, "total_s": 0.000523741},
+          {"upload_s": 0.0001419, "compute_s": 0.00034052, "download_s": 4.357e-05, "total_s": 0.00052599},
+          {"upload_s": 0.00013556, "compute_s": 0.00034346, "download_s": 4.288e-05, "total_s": 0.0005219},
+          {"upload_s": 0.00014078, "compute_s": 0.00034112, "download_s": 4.336e-05, "total_s": 0.00052526},
+          {"upload_s": 0.00013581, "compute_s": 0.00034476, "download_s": 3.185e-05, "total_s": 0.00051242},
+          {"upload_s": 0.00013664, "compute_s": 0.0003421, "download_s": 4.41e-05, "total_s": 0.00052284},
+          {"upload_s": 0.00013681, "compute_s": 0.00034137, "download_s": 3.815e-05, "total_s": 0.00051633},
+          {"upload_s": 0.00013237, "compute_s": 0.00034393, "download_s": 4.334e-05, "total_s": 0.00051964}
+        ],
+        "free_bytes": [9832628224, 9820045312, 9803268096, 9803268096, 9803268096, 9803268096, 9803268096, 9803268096, 9803268096, 9803268096, 9803268096, 9803268096, 9803268096, 9803268096],
+        "process_mib": 182,
+        "sha256": "27c5903a6c9911e4f444fcb870c964d3840a0089410f0cfbe9c03242f3b789e4",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9540, "temperature_C": 35, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 5.820766091346741e-10, "peak": 0.0013569315196946263, "max_over_peak": 4.28965353583701e-07, "relative_l2": 3.096221298151782e-07, "component_max_abs": [4.656612873077393e-10, 5.820766091346741e-10, 5.820766091346741e-10]},
+          "passed": true
+        }
+      },
+      "G": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00168891,
+        "first": {"upload_s": 0.00016569, "compute_s": 0.007598022, "download_s": 9.8579e-05, "total_s": 0.007862291},
+        "samples": [
+          {"upload_s": 0.00013375, "compute_s": 0.00042492, "download_s": 9.577e-05, "total_s": 0.00065444},
+          {"upload_s": 0.0001397, "compute_s": 0.00042226, "download_s": 0.00011018, "total_s": 0.00067214},
+          {"upload_s": 0.00013444, "compute_s": 0.00042283, "download_s": 9.698e-05, "total_s": 0.00065425},
+          {"upload_s": 0.00013888, "compute_s": 0.00042273, "download_s": 9.314e-05, "total_s": 0.00065475},
+          {"upload_s": 0.0001305, "compute_s": 0.00042492, "download_s": 0.00010162, "total_s": 0.00065704},
+          {"upload_s": 0.00013681, "compute_s": 0.00044155, "download_s": 9.36e-05, "total_s": 0.00067196},
+          {"upload_s": 0.00013348, "compute_s": 0.000425021, "download_s": 9.578e-05, "total_s": 0.000654281},
+          {"upload_s": 0.00013613, "compute_s": 0.00042365, "download_s": 0.00010168, "total_s": 0.00066146},
+          {"upload_s": 0.0001347, "compute_s": 0.00042288, "download_s": 9.734e-05, "total_s": 0.00065492}
+        ],
+        "free_bytes": [9832628224, 9817948160, 9794879488, 9794879488, 9794879488, 9794879488, 9794879488, 9794879488, 9794879488, 9794879488, 9794879488, 9794879488, 9794879488, 9794879488],
+        "process_mib": 190,
+        "sha256": "27c5903a6c9911e4f444fcb870c964d3840a0089410f0cfbe9c03242f3b789e4",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 35, "desktop_clients": 2},
+        "accuracy": {
+          "G": {
+            "max_abs": 0.03196567837585462,
+            "peak": 60185.10070963062,
+            "max_over_peak": 5.311227861871731e-07,
+            "relative_l2": 3.136808951264712e-07,
+            "component_max_abs": [[0.014275971996539738, 0.013501083398296032, 0.018596882917336188], [0.013501083398296032, 0.021876613071071915, 0.02691285805485677], [0.018596882917336188, 0.02691285805485677, 0.03196567837585462]]
+          },
+          "trace_over_peak": 3.2451968626306e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "joint": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.001532661,
+        "first": {"upload_s": 0.00015662, "compute_s": 0.016441803, "download_s": 0.00014329, "total_s": 0.016741713},
+        "samples": [
+          {"upload_s": 0.00013473, "compute_s": 0.00057996, "download_s": 0.00012751, "total_s": 0.0008422},
+          {"upload_s": 0.00014384, "compute_s": 0.00058242, "download_s": 0.000134601, "total_s": 0.000860861},
+          {"upload_s": 0.00013553, "compute_s": 0.0005819, "download_s": 0.00012813, "total_s": 0.00084556},
+          {"upload_s": 0.00013012, "compute_s": 0.00058038, "download_s": 0.00012778, "total_s": 0.00083828},
+          {"upload_s": 0.00013416, "compute_s": 0.00057962, "download_s": 0.00013302, "total_s": 0.0008468},
+          {"upload_s": 0.00013652, "compute_s": 0.00058126, "download_s": 0.00012763, "total_s": 0.00084541},
+          {"upload_s": 0.00013524, "compute_s": 0.00058129, "download_s": 0.00013714, "total_s": 0.00085367},
+          {"upload_s": 0.00013827, "compute_s": 0.000578951, "download_s": 0.00013493, "total_s": 0.000852151},
+          {"upload_s": 0.00013944, "compute_s": 0.00058008, "download_s": 0.00012802, "total_s": 0.00084754}
+        ],
+        "free_bytes": [9832628224, 9817948160, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272],
+        "process_mib": 206,
+        "sha256": "27c5903a6c9911e4f444fcb870c964d3840a0089410f0cfbe9c03242f3b789e4",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 35, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 5.820766091346741e-10, "peak": 0.0013569315196946263, "max_over_peak": 4.28965353583701e-07, "relative_l2": 3.096221298151782e-07, "component_max_abs": [4.656612873077393e-10, 5.820766091346741e-10, 5.820766091346741e-10]},
+          "G": {
+            "max_abs": 0.03196567837585462,
+            "peak": 60185.10070963062,
+            "max_over_peak": 5.311227861871731e-07,
+            "relative_l2": 3.136808951264712e-07,
+            "component_max_abs": [[0.014275971996539738, 0.013501083398296032, 0.018596882917336188], [0.013501083398296032, 0.021876613071071915, 0.02691285805485677], [0.018596882917336188, 0.02691285805485677, 0.03196567837585462]]
+          },
+          "trace_over_peak": 3.2451968626306e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "split": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00160567,
+        "first": {"upload_s": 0.00015248, "compute_s": 0.016562433, "download_s": 0.00013574, "total_s": 0.016850653},
+        "samples": [
+          {"upload_s": 0.00013012, "compute_s": 0.00072239, "download_s": 0.00012237, "total_s": 0.00097488},
+          {"upload_s": 0.00013615, "compute_s": 0.00072472, "download_s": 0.00013611, "total_s": 0.00099698},
+          {"upload_s": 0.00012843, "compute_s": 0.00072443, "download_s": 0.00012841, "total_s": 0.00098127},
+          {"upload_s": 0.00012921, "compute_s": 0.00072216, "download_s": 0.00012797, "total_s": 0.00097934},
+          {"upload_s": 0.00013405, "compute_s": 0.0007174, "download_s": 0.000129231, "total_s": 0.000980681},
+          {"upload_s": 0.00013276, "compute_s": 0.00072301, "download_s": 0.00013466, "total_s": 0.00099043},
+          {"upload_s": 0.00012736, "compute_s": 0.00072223, "download_s": 0.00012981, "total_s": 0.0009794},
+          {"upload_s": 0.00013549, "compute_s": 0.00072417, "download_s": 0.00013532, "total_s": 0.00099498},
+          {"upload_s": 0.0001285, "compute_s": 0.00072446, "download_s": 0.00013434, "total_s": 0.0009873}
+        ],
+        "free_bytes": [9832628224, 9817948160, 9780199424, 9780199424, 9780199424, 9780199424, 9780199424, 9780199424, 9780199424, 9780199424, 9780199424, 9780199424, 9780199424, 9780199424],
+        "process_mib": 204,
+        "sha256": "27c5903a6c9911e4f444fcb870c964d3840a0089410f0cfbe9c03242f3b789e4",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 35, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 5.820766091346741e-10, "peak": 0.0013569315196946263, "max_over_peak": 4.28965353583701e-07, "relative_l2": 3.096221298151782e-07, "component_max_abs": [4.656612873077393e-10, 5.820766091346741e-10, 5.820766091346741e-10]},
+          "G": {
+            "max_abs": 0.03196567837585462,
+            "peak": 60185.10070963062,
+            "max_over_peak": 5.311227861871731e-07,
+            "relative_l2": 3.136808951264712e-07,
+            "component_max_abs": [[0.014275971996539738, 0.013501083398296032, 0.018596882917336188], [0.013501083398296032, 0.021876613071071915, 0.02691285805485677], [0.018596882917336188, 0.02691285805485677, 0.03196567837585462]]
+          },
+          "trace_over_peak": 3.2451968626306e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.0013569312868639827, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.0, "peak": 60185.0859375, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]},
+          "trace_over_peak": 3.245197659148063e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "separate": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00151945,
+        "first": {"upload_s": 0.00014595, "compute_s": 0.018021124, "download_s": 0.00013801, "total_s": 0.018305084},
+        "samples": [
+          {"upload_s": 0.00013715, "compute_s": 0.00121406, "download_s": 0.00013253, "total_s": 0.00148374},
+          {"upload_s": 0.00013258, "compute_s": 0.001215141, "download_s": 0.0001276, "total_s": 0.001475321},
+          {"upload_s": 0.00014213, "compute_s": 0.00121283, "download_s": 0.00013055, "total_s": 0.00148551},
+          {"upload_s": 0.00013975, "compute_s": 0.00121021, "download_s": 0.00012758, "total_s": 0.00147754},
+          {"upload_s": 0.00013505, "compute_s": 0.001211871, "download_s": 0.00014006, "total_s": 0.001486981},
+          {"upload_s": 0.00013197, "compute_s": 0.00121341, "download_s": 0.00013998, "total_s": 0.00148536},
+          {"upload_s": 0.00013177, "compute_s": 0.00121418, "download_s": 0.00013548, "total_s": 0.00148143},
+          {"upload_s": 0.00013546, "compute_s": 0.00121522, "download_s": 0.000128751, "total_s": 0.001479431},
+          {"upload_s": 0.00013749, "compute_s": 0.00121392, "download_s": 0.00012696, "total_s": 0.00147837}
+        ],
+        "free_bytes": [9832628224, 9817948160, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272, 9778102272],
+        "process_mib": 206,
+        "sha256": "27c5903a6c9911e4f444fcb870c964d3840a0089410f0cfbe9c03242f3b789e4",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 36, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 5.820766091346741e-10, "peak": 0.0013569315196946263, "max_over_peak": 4.28965353583701e-07, "relative_l2": 3.096221298151782e-07, "component_max_abs": [4.656612873077393e-10, 5.820766091346741e-10, 5.820766091346741e-10]},
+          "G": {
+            "max_abs": 0.02715547851403244,
+            "peak": 60185.10070963062,
+            "max_over_peak": 4.511993532260902e-07,
+            "relative_l2": 3.1285990935899194e-07,
+            "component_max_abs": [[0.014275971996539738, 0.013501083398296032, 0.018596882917336188], [0.013501083398296032, 0.021876613071071915, 0.02691285805485677], [0.018596882917336188, 0.02691285805485677, 0.02715547851403244]]
+          },
+          "trace_over_peak": 2.515027568538715e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.0013569312868639827, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.015625, "peak": 60185.0859375, "max_over_peak": 2.5961581273184504e-07, "relative_l2": 7.663108181970432e-08, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.015625]]},
+          "trace_over_peak": 2.515028185839749e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "128x128x16": {
+      "B": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00152323,
+        "first": {"upload_s": 0.00028585, "compute_s": 0.018285334, "download_s": 4.53e-05, "total_s": 0.018616484},
+        "samples": [
+          {"upload_s": 0.00025398, "compute_s": 0.00059069, "download_s": 3.78e-05, "total_s": 0.00088247},
+          {"upload_s": 0.000246861, "compute_s": 0.00059173, "download_s": 4.769e-05, "total_s": 0.000886281},
+          {"upload_s": 0.00025651, "compute_s": 0.00059168, "download_s": 4.752e-05, "total_s": 0.00089571},
+          {"upload_s": 0.00025666, "compute_s": 0.00059191, "download_s": 4.42e-05, "total_s": 0.00089277},
+          {"upload_s": 0.00025355, "compute_s": 0.00059049, "download_s": 4.37e-05, "total_s": 0.00088774},
+          {"upload_s": 0.00025733, "compute_s": 0.00059114, "download_s": 4.327e-05, "total_s": 0.00089174},
+          {"upload_s": 0.00025163, "compute_s": 0.000592481, "download_s": 4.526e-05, "total_s": 0.000889371},
+          {"upload_s": 0.00025021, "compute_s": 0.00059108, "download_s": 3.7e-05, "total_s": 0.00087829},
+          {"upload_s": 0.00025347, "compute_s": 0.00059164, "download_s": 3.77e-05, "total_s": 0.00088281}
+        ],
+        "free_bytes": [9832628224, 9817948160, 9786490880, 9786490880, 9786490880, 9786490880, 9786490880, 9786490880, 9786490880, 9786490880, 9786490880, 9786490880, 9786490880, 9786490880],
+        "process_mib": 198,
+        "sha256": "baf8d21c4dddbdcff444feaff604adba6ab4fd0edf06588354add811bf6d2044",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 36, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 6.984919309616089e-10, "peak": 0.0016407206421718001, "max_over_peak": 4.257226446770514e-07, "relative_l2": 3.095103041423075e-07, "component_max_abs": [4.656612873077393e-10, 4.656612873077393e-10, 6.984919309616089e-10]},
+          "passed": true
+        }
+      },
+      "G": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00172488,
+        "first": {"upload_s": 0.000311501, "compute_s": 0.014930322, "download_s": 9.962e-05, "total_s": 0.015341443},
+        "samples": [
+          {"upload_s": 0.00026104, "compute_s": 0.00080528, "download_s": 0.00010642, "total_s": 0.00117274},
+          {"upload_s": 0.00024822, "compute_s": 0.00080566, "download_s": 0.00010419, "total_s": 0.00115807},
+          {"upload_s": 0.00025634, "compute_s": 0.000808681, "download_s": 0.00010381, "total_s": 0.001168831},
+          {"upload_s": 0.00026517, "compute_s": 0.00080601, "download_s": 0.00010536, "total_s": 0.00117654},
+          {"upload_s": 0.00025429, "compute_s": 0.00080514, "download_s": 9.73e-05, "total_s": 0.00115673},
+          {"upload_s": 0.00025053, "compute_s": 0.00080574, "download_s": 0.00010374, "total_s": 0.00116001},
+          {"upload_s": 0.00025661, "compute_s": 0.00080693, "download_s": 0.00010629, "total_s": 0.00116983},
+          {"upload_s": 0.000251711, "compute_s": 0.00081012, "download_s": 0.00010821, "total_s": 0.001170041},
+          {"upload_s": 0.00025276, "compute_s": 0.00080716, "download_s": 0.00010556, "total_s": 0.00116548}
+        ],
+        "free_bytes": [9832628224, 9817948160, 9771810816, 9771810816, 9771810816, 9771810816, 9771810816, 9771810816, 9771810816, 9771810816, 9771810816, 9771810816, 9771810816, 9771810816],
+        "process_mib": 212,
+        "sha256": "baf8d21c4dddbdcff444feaff604adba6ab4fd0edf06588354add811bf6d2044",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 36, "desktop_clients": 2},
+        "accuracy": {
+          "G": {
+            "max_abs": 0.030057147130719386,
+            "peak": 72034.10336249655,
+            "max_over_peak": 4.172627370602933e-07,
+            "relative_l2": 3.25814819838253e-07,
+            "component_max_abs": [[0.020027984734042548, 0.010971123818308115, 0.02069681850844063], [0.010971123818308115, 0.018294178298674524, 0.019472130537906196], [0.02069681850844063, 0.019472130537906196, 0.030057147130719386]]
+          },
+          "trace_over_peak": 5.4227786807348936e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "joint": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.002008831,
+        "first": {"upload_s": 0.00063551, "compute_s": 0.039813568, "download_s": 0.00024931, "total_s": 0.040698388},
+        "samples": [
+          {"upload_s": 0.000616311, "compute_s": 0.00363973, "download_s": 0.0002418, "total_s": 0.004497841},
+          {"upload_s": 0.00061304, "compute_s": 0.003639131, "download_s": 0.00023036, "total_s": 0.004482531},
+          {"upload_s": 0.00059316, "compute_s": 0.003640711, "download_s": 0.00023231, "total_s": 0.004466181},
+          {"upload_s": 0.00059895, "compute_s": 0.003644831, "download_s": 0.00022896, "total_s": 0.004472741},
+          {"upload_s": 0.00060437, "compute_s": 0.003642771, "download_s": 0.00023066, "total_s": 0.004477801},
+          {"upload_s": 0.00060489, "compute_s": 0.003635941, "download_s": 0.00023297, "total_s": 0.004473801},
+          {"upload_s": 0.00060108, "compute_s": 0.00363269, "download_s": 0.000232391, "total_s": 0.004466161},
+          {"upload_s": 0.00059844, "compute_s": 0.003635, "download_s": 0.00022351, "total_s": 0.00445695},
+          {"upload_s": 0.000602811, "compute_s": 0.00363337, "download_s": 0.00022985, "total_s": 0.004466031}
+        ],
+        "free_bytes": [9832628224, 9817948160, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688],
+        "process_mib": 240,
+        "sha256": "baf8d21c4dddbdcff444feaff604adba6ab4fd0edf06588354add811bf6d2044",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 36, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 6.984919309616089e-10, "peak": 0.0016407206421718001, "max_over_peak": 4.257226446770514e-07, "relative_l2": 3.095103041423075e-07, "component_max_abs": [4.656612873077393e-10, 4.656612873077393e-10, 6.984919309616089e-10]},
+          "G": {
+            "max_abs": 0.030057147130719386,
+            "peak": 72034.10336249655,
+            "max_over_peak": 4.172627370602933e-07,
+            "relative_l2": 3.25814819838253e-07,
+            "component_max_abs": [[0.020027984734042548, 0.010971123818308115, 0.02069681850844063], [0.010971123818308115, 0.018294178298674524, 0.019472130537906196], [0.02069681850844063, 0.019472130537906196, 0.030057147130719386]]
+          },
+          "trace_over_peak": 5.4227786807348936e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "split": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00167003,
+        "first": {"upload_s": 0.00028975, "compute_s": 0.033856517, "download_s": 0.00013953, "total_s": 0.034285797},
+        "samples": [
+          {"upload_s": 0.000251601, "compute_s": 0.00144681, "download_s": 0.0001366, "total_s": 0.001835011},
+          {"upload_s": 0.00026718, "compute_s": 0.00144661, "download_s": 0.00012993, "total_s": 0.00184372},
+          {"upload_s": 0.00025223, "compute_s": 0.001447951, "download_s": 0.00013136, "total_s": 0.001831541},
+          {"upload_s": 0.000247, "compute_s": 0.00144461, "download_s": 0.00013675, "total_s": 0.00182836},
+          {"upload_s": 0.00024999, "compute_s": 0.00144686, "download_s": 0.00013919, "total_s": 0.00183604},
+          {"upload_s": 0.00025283, "compute_s": 0.001445861, "download_s": 0.00013656, "total_s": 0.001835251},
+          {"upload_s": 0.00025259, "compute_s": 0.0014472, "download_s": 0.00013861, "total_s": 0.0018384},
+          {"upload_s": 0.0002546, "compute_s": 0.0014489, "download_s": 0.00013697, "total_s": 0.00184047},
+          {"upload_s": 0.00024641, "compute_s": 0.001448211, "download_s": 0.00013237, "total_s": 0.001826991}
+        ],
+        "free_bytes": [9832628224, 9817948160, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688, 9742450688],
+        "process_mib": 240,
+        "sha256": "baf8d21c4dddbdcff444feaff604adba6ab4fd0edf06588354add811bf6d2044",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 36, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 6.984919309616089e-10, "peak": 0.0016407206421718001, "max_over_peak": 4.257226446770514e-07, "relative_l2": 3.095103041423075e-07, "component_max_abs": [4.656612873077393e-10, 4.656612873077393e-10, 6.984919309616089e-10]},
+          "G": {
+            "max_abs": 0.030057147130719386,
+            "peak": 72034.10336249655,
+            "max_over_peak": 4.172627370602933e-07,
+            "relative_l2": 3.25814819838253e-07,
+            "component_max_abs": [[0.020027984734042548, 0.010971123818308115, 0.02069681850844063], [0.010971123818308115, 0.018294178298674524, 0.019472130537906196], [0.02069681850844063, 0.019472130537906196, 0.030057147130719386]]
+          },
+          "trace_over_peak": 5.4227786807348936e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.001640720060095191, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.0, "peak": 72034.09375, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]},
+          "trace_over_peak": 5.422779404370587e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "separate": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.0016532,
+        "first": {"upload_s": 0.00028826, "compute_s": 0.036804737, "download_s": 0.00014006, "total_s": 0.037233057},
+        "samples": [
+          {"upload_s": 0.00026232, "compute_s": 0.00269261, "download_s": 0.00013022, "total_s": 0.00308515},
+          {"upload_s": 0.00025152, "compute_s": 0.002695371, "download_s": 0.00013375, "total_s": 0.003080641},
+          {"upload_s": 0.00025496, "compute_s": 0.00269938, "download_s": 0.00013919, "total_s": 0.00309353},
+          {"upload_s": 0.00025158, "compute_s": 0.002695051, "download_s": 0.00013587, "total_s": 0.003082501},
+          {"upload_s": 0.00025457, "compute_s": 0.002695791, "download_s": 0.00012809, "total_s": 0.003078451},
+          {"upload_s": 0.00024176, "compute_s": 0.00269765, "download_s": 0.00015342, "total_s": 0.00309283},
+          {"upload_s": 0.00025564, "compute_s": 0.002693601, "download_s": 0.00013742, "total_s": 0.003086661},
+          {"upload_s": 0.00025915, "compute_s": 0.00269238, "download_s": 0.00013633, "total_s": 0.00308786},
+          {"upload_s": 0.00024108, "compute_s": 0.002688771, "download_s": 0.0001395, "total_s": 0.003069351}
+        ],
+        "free_bytes": [9832628224, 9817948160, 9738256384, 9738256384, 9738256384, 9738256384, 9738256384, 9738256384, 9738256384, 9738256384, 9738256384, 9738256384, 9738256384, 9738256384],
+        "process_mib": 244,
+        "sha256": "baf8d21c4dddbdcff444feaff604adba6ab4fd0edf06588354add811bf6d2044",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 36, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 6.984919309616089e-10, "peak": 0.0016407206421718001, "max_over_peak": 4.257226446770514e-07, "relative_l2": 3.095103041423075e-07, "component_max_abs": [4.656612873077393e-10, 4.656612873077393e-10, 6.984919309616089e-10]},
+          "G": {
+            "max_abs": 0.03201234224252403,
+            "peak": 72034.10336249655,
+            "max_over_peak": 4.444053684048598e-07,
+            "relative_l2": 3.285733995846433e-07,
+            "component_max_abs": [[0.020027984734042548, 0.010971123818308115, 0.02069681850844063], [0.010971123818308115, 0.018294178298674524, 0.019472130537906196], [0.02069681850844063, 0.019472130537906196, 0.03201234224252403]]
+          },
+          "trace_over_peak": 2.1691114722939575e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.001640720060095191, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.015625, "peak": 72034.09375, "max_over_peak": 2.1691117617482348e-07, "relative_l2": 8.680079884954941e-08, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.015625]]},
+          "trace_over_peak": 2.1691117617482348e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "256x256x16": {
+      "B": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00163708,
+        "first": {"upload_s": 0.00072849, "compute_s": 0.067236903, "download_s": 9.273e-05, "total_s": 0.068058123},
+        "samples": [
+          {"upload_s": 0.00061554, "compute_s": 0.023580984, "download_s": 7.815e-05, "total_s": 0.024274674},
+          {"upload_s": 0.000620561, "compute_s": 0.023593504, "download_s": 7.904e-05, "total_s": 0.024293105},
+          {"upload_s": 0.00062153, "compute_s": 0.023598595, "download_s": 9.161e-05, "total_s": 0.024311735},
+          {"upload_s": 0.00061098, "compute_s": 0.022842494, "download_s": 8.348e-05, "total_s": 0.023536954},
+          {"upload_s": 0.00061295, "compute_s": 0.022854125, "download_s": 8.513e-05, "total_s": 0.023552205},
+          {"upload_s": 0.00061161, "compute_s": 0.022859884, "download_s": 8.936e-05, "total_s": 0.023560854},
+          {"upload_s": 0.0006093, "compute_s": 0.022846665, "download_s": 8.751e-05, "total_s": 0.023543475},
+          {"upload_s": 0.00062068, "compute_s": 0.022850344, "download_s": 9.024e-05, "total_s": 0.023561264},
+          {"upload_s": 0.000621971, "compute_s": 0.022856884, "download_s": 0.00010624, "total_s": 0.023585095}
+        ],
+        "free_bytes": [9832628224, 9807462400, 9660661760, 9660661760, 9660661760, 9660661760, 9660661760, 9660661760, 9660661760, 9660661760, 9660661760, 9660661760, 9660661760, 9660661760],
+        "process_mib": 318,
+        "sha256": "8f55d2526913da651b80d3dbdd1ec993d9733e70bafd081ad7c484a6e206152c",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 36, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 1.0477378964424133e-09, "peak": 0.0023564647417515516, "max_over_peak": 4.446227766020524e-07, "relative_l2": 3.3957448088821057e-07, "component_max_abs": [8.149072527885437e-10, 8.149072527885437e-10, 1.0477378964424133e-09]},
+          "passed": true
+        }
+      },
+      "G": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.001573661,
+        "first": {"upload_s": 0.00072693, "compute_s": 0.0508325, "download_s": 0.00024543, "total_s": 0.05180486},
+        "samples": [
+          {"upload_s": 0.0006091, "compute_s": 0.028867336, "download_s": 0.00027804, "total_s": 0.029754476},
+          {"upload_s": 0.00062078, "compute_s": 0.028870546, "download_s": 0.0002469, "total_s": 0.029738226},
+          {"upload_s": 0.00061546, "compute_s": 0.028867775, "download_s": 0.00024667, "total_s": 0.029729905},
+          {"upload_s": 0.00061837, "compute_s": 0.028863676, "download_s": 0.00023886, "total_s": 0.029720906},
+          {"upload_s": 0.00061612, "compute_s": 0.028864056, "download_s": 0.00023815, "total_s": 0.029718326},
+          {"upload_s": 0.00062561, "compute_s": 0.028873186, "download_s": 0.00024636, "total_s": 0.029745156},
+          {"upload_s": 0.00061921, "compute_s": 0.028873445, "download_s": 0.00023477, "total_s": 0.029727425},
+          {"upload_s": 0.00061594, "compute_s": 0.028861206, "download_s": 0.0002403, "total_s": 0.029717446},
+          {"upload_s": 0.00062106, "compute_s": 0.028862566, "download_s": 0.00023483, "total_s": 0.029718456}
+        ],
+        "free_bytes": [9832628224, 9805365248, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304],
+        "process_mib": 324,
+        "sha256": "8f55d2526913da651b80d3dbdd1ec993d9733e70bafd081ad7c484a6e206152c",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 38, "desktop_clients": 2},
+        "accuracy": {
+          "G": {
+            "max_abs": 0.039226410241099074,
+            "peak": 87580.35590024819,
+            "max_over_peak": 4.478905096683663e-07,
+            "relative_l2": 3.3997826941391316e-07,
+            "component_max_abs": [[0.02462133786320919, 0.01473012860151357, 0.02623506056261249], [0.01473012860151357, 0.02389891617349349, 0.03099109268077882], [0.02623506056261249, 0.03099109268077882, 0.039226410241099074]]
+          },
+          "trace_over_peak": 4.460189685058051e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "joint": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.001472351,
+        "first": {"upload_s": 0.00072867, "compute_s": 0.114932292, "download_s": 0.00039172, "total_s": 0.116052682},
+        "samples": [
+          {"upload_s": 0.00061934, "compute_s": 0.084093486, "download_s": 0.00032129, "total_s": 0.085034116},
+          {"upload_s": 0.000614441, "compute_s": 0.084089276, "download_s": 0.00030971, "total_s": 0.085013427},
+          {"upload_s": 0.00061554, "compute_s": 0.084079416, "download_s": 0.00031427, "total_s": 0.085009226},
+          {"upload_s": 0.000611701, "compute_s": 0.084089006, "download_s": 0.00032341, "total_s": 0.085024117},
+          {"upload_s": 0.00061793, "compute_s": 0.084105356, "download_s": 0.00031628, "total_s": 0.085039566},
+          {"upload_s": 0.00062685, "compute_s": 0.084104177, "download_s": 0.00031913, "total_s": 0.085050157},
+          {"upload_s": 0.00061083, "compute_s": 0.084064487, "download_s": 0.00031722, "total_s": 0.084992537},
+          {"upload_s": 0.00060519, "compute_s": 0.084080616, "download_s": 0.00031543, "total_s": 0.085001236},
+          {"upload_s": 0.00062664, "compute_s": 0.084069127, "download_s": 0.00030559, "total_s": 0.085001357}
+        ],
+        "free_bytes": [9832628224, 9805365248, 9648078848, 9648078848, 9648078848, 9648078848, 9648078848, 9648078848, 9648078848, 9648078848, 9648078848, 9648078848, 9648078848, 9648078848],
+        "process_mib": 330,
+        "sha256": "8f55d2526913da651b80d3dbdd1ec993d9733e70bafd081ad7c484a6e206152c",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 39, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 1.0477378964424133e-09, "peak": 0.0023564647417515516, "max_over_peak": 4.446227766020524e-07, "relative_l2": 3.3957448088821057e-07, "component_max_abs": [8.149072527885437e-10, 8.149072527885437e-10, 1.0477378964424133e-09]},
+          "G": {
+            "max_abs": 0.039226410241099074,
+            "peak": 87580.35590024819,
+            "max_over_peak": 4.478905096683663e-07,
+            "relative_l2": 3.3997826941391316e-07,
+            "component_max_abs": [[0.02462133786320919, 0.01473012860151357, 0.02623506056261249], [0.01473012860151357, 0.02389891617349349, 0.03099109268077882], [0.02623506056261249, 0.03099109268077882, 0.039226410241099074]]
+          },
+          "trace_over_peak": 4.460189685058051e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "split": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00149492,
+        "first": {"upload_s": 0.00074997, "compute_s": 0.115334053, "download_s": 0.00033177, "total_s": 0.116415793},
+        "samples": [
+          {"upload_s": 0.00060683, "compute_s": 0.072942944, "download_s": 0.00033001, "total_s": 0.073879784},
+          {"upload_s": 0.00063966, "compute_s": 0.072948455, "download_s": 0.00033807, "total_s": 0.073926185},
+          {"upload_s": 0.00072458, "compute_s": 0.072978214, "download_s": 0.00033924, "total_s": 0.074042034},
+          {"upload_s": 0.00070268, "compute_s": 0.072971075, "download_s": 0.00032122, "total_s": 0.073994975},
+          {"upload_s": 0.00063939, "compute_s": 0.072981454, "download_s": 0.00033386, "total_s": 0.073954704},
+          {"upload_s": 0.00071148, "compute_s": 0.072960655, "download_s": 0.0003259, "total_s": 0.073998035},
+          {"upload_s": 0.00073184, "compute_s": 0.072956414, "download_s": 0.00031988, "total_s": 0.074008134},
+          {"upload_s": 0.000712181, "compute_s": 0.072963634, "download_s": 0.00032144, "total_s": 0.073997255},
+          {"upload_s": 0.0007315, "compute_s": 0.072990784, "download_s": 0.00031963, "total_s": 0.074041914}
+        ],
+        "free_bytes": [9832628224, 9805365248, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304, 9654370304],
+        "process_mib": 324,
+        "sha256": "8f55d2526913da651b80d3dbdd1ec993d9733e70bafd081ad7c484a6e206152c",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 38, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 1.0477378964424133e-09, "peak": 0.0023564647417515516, "max_over_peak": 4.446227766020524e-07, "relative_l2": 3.3957448088821057e-07, "component_max_abs": [8.149072527885437e-10, 8.149072527885437e-10, 1.0477378964424133e-09]},
+          "G": {
+            "max_abs": 0.039226410241099074,
+            "peak": 87580.35590024819,
+            "max_over_peak": 4.478905096683663e-07,
+            "relative_l2": 3.3997826941391316e-07,
+            "component_max_abs": [[0.02462133786320919, 0.01473012860151357, 0.02623506056261249], [0.01473012860151357, 0.02389891617349349, 0.03099109268077882], [0.02623506056261249, 0.03099109268077882, 0.039226410241099074]]
+          },
+          "trace_over_peak": 4.460189685058051e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.0023564647417515516, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.0, "peak": 87580.34375, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]},
+          "trace_over_peak": 4.460190303831732e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "separate": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00164616,
+        "first": {"upload_s": 0.00092091, "compute_s": 0.162662432, "download_s": 0.00033646, "total_s": 0.163919802},
+        "samples": [
+          {"upload_s": 0.0007318, "compute_s": 0.120358943, "download_s": 0.00032807, "total_s": 0.121418813},
+          {"upload_s": 0.000758291, "compute_s": 0.120389634, "download_s": 0.00031979, "total_s": 0.121467715},
+          {"upload_s": 0.00082243, "compute_s": 0.120409534, "download_s": 0.00033589, "total_s": 0.121567854},
+          {"upload_s": 0.00071411, "compute_s": 0.120370464, "download_s": 0.00033106, "total_s": 0.121415634},
+          {"upload_s": 0.00065946, "compute_s": 0.120391154, "download_s": 0.00036415, "total_s": 0.121414764},
+          {"upload_s": 0.00080563, "compute_s": 0.120411514, "download_s": 0.00034965, "total_s": 0.121566794},
+          {"upload_s": 0.00095022, "compute_s": 0.120433924, "download_s": 0.00041499, "total_s": 0.121799134},
+          {"upload_s": 0.000832181, "compute_s": 0.120424904, "download_s": 0.00035888, "total_s": 0.121615965},
+          {"upload_s": 0.0008534, "compute_s": 0.120425264, "download_s": 0.00035948, "total_s": 0.121638144}
+        ],
+        "free_bytes": [9832628224, 9805365248, 9658564608, 9658564608, 9658564608, 9658564608, 9658564608, 9658564608, 9658564608, 9658564608, 9658564608, 9658564608, 9658564608, 9658564608],
+        "process_mib": 320,
+        "sha256": "8f55d2526913da651b80d3dbdd1ec993d9733e70bafd081ad7c484a6e206152c",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 40, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 1.0477378964424133e-09, "peak": 0.0023564647417515516, "max_over_peak": 4.446227766020524e-07, "relative_l2": 3.3957448088821057e-07, "component_max_abs": [8.149072527885437e-10, 8.149072527885437e-10, 1.0477378964424133e-09]},
+          "G": {
+            "max_abs": 0.041138494154438376,
+            "peak": 87580.35590024819,
+            "max_over_peak": 4.6972284745330424e-07,
+            "relative_l2": 3.390818249074455e-07,
+            "component_max_abs": [[0.02462133786320919, 0.01473012860151357, 0.02623506056261249], [0.01473012860151357, 0.02389891617349349, 0.03099109268077882], [0.02623506056261249, 0.03099109268077882, 0.041138494154438376]]
+          },
+          "trace_over_peak": 2.2300948425290254e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.0023564647417515516, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.01953125, "peak": 87580.34375, "max_over_peak": 2.230095151915866e-07, "relative_l2": 8.079463468699537e-08, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.01953125]]},
+          "trace_over_peak": 2.230095151915866e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "512x512x16": {
+      "B": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.061613642,
+        "first": {"upload_s": 0.0029499, "compute_s": 0.161035842, "download_s": 0.00040241, "total_s": 0.164388152},
+        "samples": [
+          {"upload_s": 0.002904501, "compute_s": 0.135751427, "download_s": 0.00030266, "total_s": 0.138958588},
+          {"upload_s": 0.002820851, "compute_s": 0.135831067, "download_s": 0.00032137, "total_s": 0.138973288},
+          {"upload_s": 0.003215431, "compute_s": 0.135751537, "download_s": 0.0003646, "total_s": 0.139331568},
+          {"upload_s": 0.003110321, "compute_s": 0.135833647, "download_s": 0.00032506, "total_s": 0.139269028},
+          {"upload_s": 0.003130441, "compute_s": 0.135862707, "download_s": 0.00035671, "total_s": 0.139349858},
+          {"upload_s": 0.003328601, "compute_s": 0.135957707, "download_s": 0.00034445, "total_s": 0.139630758},
+          {"upload_s": 0.003125831, "compute_s": 0.136220377, "download_s": 0.00040463, "total_s": 0.139750838},
+          {"upload_s": 0.00340495, "compute_s": 0.136155998, "download_s": 0.00034818, "total_s": 0.139909128},
+          {"upload_s": 0.00326944, "compute_s": 0.136210058, "download_s": 0.00033492, "total_s": 0.139814418}
+        ],
+        "free_bytes": [9832628224, 9767616512, 9625010176, 9625010176, 9625010176, 9625010176, 9625010176, 9625010176, 9625010176, 9625010176, 9625010176, 9625010176, 9625010176, 9625010176],
+        "process_mib": 352,
+        "sha256": "abc2f6ed3ebf3535a005e27d5ea4f990cd11256f34dcbcf6998fc5725584fe30",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 38, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 1.6298145055770874e-09, "peak": 0.002691311063244939, "max_over_peak": 6.055838464142472e-07, "relative_l2": 4.5845065721980524e-07, "component_max_abs": [1.0477378964424133e-09, 1.280568540096283e-09, 1.6298145055770874e-09]},
+          "passed": true
+        }
+      },
+      "G": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.002155791,
+        "first": {"upload_s": 0.00351883, "compute_s": 0.24343765, "download_s": 0.00110903, "total_s": 0.24806551},
+        "samples": [
+          {"upload_s": 0.003241311, "compute_s": 0.218045715, "download_s": 0.00091329, "total_s": 0.222200316},
+          {"upload_s": 0.00321397, "compute_s": 0.218029505, "download_s": 0.00088537, "total_s": 0.222128845},
+          {"upload_s": 0.003225911, "compute_s": 0.217981034, "download_s": 0.000871971, "total_s": 0.222078916},
+          {"upload_s": 0.00293528, "compute_s": 0.218028675, "download_s": 0.00090198, "total_s": 0.221865935},
+          {"upload_s": 0.003162841, "compute_s": 0.218047325, "download_s": 0.00090856, "total_s": 0.222118726},
+          {"upload_s": 0.0033388, "compute_s": 0.218045105, "download_s": 0.00092887, "total_s": 0.222312775},
+          {"upload_s": 0.003203031, "compute_s": 0.218023425, "download_s": 0.00092556, "total_s": 0.222152016},
+          {"upload_s": 0.003344751, "compute_s": 0.218021415, "download_s": 0.00088447, "total_s": 0.222250636},
+          {"upload_s": 0.003343191, "compute_s": 0.218007405, "download_s": 0.00092578, "total_s": 0.222276376}
+        ],
+        "free_bytes": [9832628224, 9761325056, 9606135808, 9606135808, 9606135808, 9606135808, 9606135808, 9606135808, 9606135808, 9606135808, 9606135808, 9606135808, 9606135808, 9606135808],
+        "process_mib": 370,
+        "sha256": "abc2f6ed3ebf3535a005e27d5ea4f990cd11256f34dcbcf6998fc5725584fe30",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 41, "desktop_clients": 2},
+        "accuracy": {
+          "G": {
+            "max_abs": 0.05986453645164147,
+            "peak": 113825.73355822219,
+            "max_over_peak": 5.25931479466553e-07,
+            "relative_l2": 4.713521383371491e-07,
+            "component_max_abs": [[0.038946005566685926, 0.022999569097009953, 0.04627271567005664], [0.022999569097009953, 0.039514055839390494, 0.045687400714086834], [0.04627271567005664, 0.045687400714086834, 0.05986453645164147]]
+          },
+          "trace_over_peak": 3.431781090171444e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "joint": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00185711,
+        "first": {"upload_s": 0.003226911, "compute_s": 0.402873564, "download_s": 0.00149522, "total_s": 0.407595695},
+        "samples": [
+          {"upload_s": 0.00291302, "compute_s": 0.377487799, "download_s": 0.00118763, "total_s": 0.381588449},
+          {"upload_s": 0.002962661, "compute_s": 0.377495709, "download_s": 0.00123454, "total_s": 0.38169291},
+          {"upload_s": 0.003372541, "compute_s": 0.37749273, "download_s": 0.00123676, "total_s": 0.382102031},
+          {"upload_s": 0.00338767, "compute_s": 0.37749934, "download_s": 0.00125865, "total_s": 0.38214566},
+          {"upload_s": 0.003243631, "compute_s": 0.37749466, "download_s": 0.00117051, "total_s": 0.381908801},
+          {"upload_s": 0.003114561, "compute_s": 0.37746844, "download_s": 0.00131881, "total_s": 0.381901811},
+          {"upload_s": 0.003228571, "compute_s": 0.37747242, "download_s": 0.00118952, "total_s": 0.381890511},
+          {"upload_s": 0.00313068, "compute_s": 0.377464821, "download_s": 0.00122739, "total_s": 0.381822891},
+          {"upload_s": 0.003113401, "compute_s": 0.37747448, "download_s": 0.001212031, "total_s": 0.381799912}
+        ],
+        "free_bytes": [9832628224, 9759227904, 9585164288, 9585164288, 9585164288, 9585164288, 9585164288, 9585164288, 9585164288, 9585164288, 9585164288, 9585164288, 9585164288, 9585164288],
+        "process_mib": 390,
+        "sha256": "abc2f6ed3ebf3535a005e27d5ea4f990cd11256f34dcbcf6998fc5725584fe30",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 41, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 1.6298145055770874e-09, "peak": 0.002691311063244939, "max_over_peak": 6.055838464142472e-07, "relative_l2": 4.5845065721980524e-07, "component_max_abs": [1.0477378964424133e-09, 1.280568540096283e-09, 1.6298145055770874e-09]},
+          "G": {
+            "max_abs": 0.05986453645164147,
+            "peak": 113825.73355822219,
+            "max_over_peak": 5.25931479466553e-07,
+            "relative_l2": 4.713521383371491e-07,
+            "component_max_abs": [[0.038946005566685926, 0.022999569097009953, 0.04627271567005664], [0.022999569097009953, 0.039514055839390494, 0.045687400714086834], [0.04627271567005664, 0.045687400714086834, 0.05986453645164147]]
+          },
+          "trace_over_peak": 3.431781090171444e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "split": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.0020026,
+        "first": {"upload_s": 0.003329171, "compute_s": 0.404532177, "download_s": 0.001565471, "total_s": 0.409426819},
+        "samples": [
+          {"upload_s": 0.003370062, "compute_s": 0.378842911, "download_s": 0.001194341, "total_s": 0.383407314},
+          {"upload_s": 0.00354716, "compute_s": 0.378756513, "download_s": 0.00125768, "total_s": 0.383561353},
+          {"upload_s": 0.00307477, "compute_s": 0.378735363, "download_s": 0.00119153, "total_s": 0.383001663},
+          {"upload_s": 0.00311145, "compute_s": 0.378698133, "download_s": 0.00126983, "total_s": 0.383079413},
+          {"upload_s": 0.003223681, "compute_s": 0.378772953, "download_s": 0.00121537, "total_s": 0.383212004},
+          {"upload_s": 0.003564921, "compute_s": 0.378753553, "download_s": 0.00122695, "total_s": 0.383545424},
+          {"upload_s": 0.003100911, "compute_s": 0.378831033, "download_s": 0.00120205, "total_s": 0.383133994},
+          {"upload_s": 0.003104751, "compute_s": 0.378726183, "download_s": 0.0011811, "total_s": 0.383012034},
+          {"upload_s": 0.003111891, "compute_s": 0.378798963, "download_s": 0.001209751, "total_s": 0.383120605}
+        ],
+        "free_bytes": [9832628224, 9759227904, 9604038656, 9604038656, 9604038656, 9604038656, 9604038656, 9604038656, 9604038656, 9604038656, 9604038656, 9604038656, 9604038656, 9604038656],
+        "process_mib": 372,
+        "sha256": "abc2f6ed3ebf3535a005e27d5ea4f990cd11256f34dcbcf6998fc5725584fe30",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 42, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 1.6298145055770874e-09, "peak": 0.002691311063244939, "max_over_peak": 6.055838464142472e-07, "relative_l2": 4.5845065721980524e-07, "component_max_abs": [1.0477378964424133e-09, 1.280568540096283e-09, 1.6298145055770874e-09]},
+          "G": {
+            "max_abs": 0.05986453645164147,
+            "peak": 113825.73355822219,
+            "max_over_peak": 5.25931479466553e-07,
+            "relative_l2": 4.713521383371491e-07,
+            "component_max_abs": [[0.038946005566685926, 0.022999569097009953, 0.04627271567005664], [0.022999569097009953, 0.039514055839390494, 0.045687400714086834], [0.04627271567005664, 0.045687400714086834, 0.05986453645164147]]
+          },
+          "trace_over_peak": 3.431781090171444e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.002691310830414295, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.0, "peak": 113825.703125, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]},
+          "trace_over_peak": 3.431782007716019e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "separate": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00197563,
+        "first": {"upload_s": 0.003312011, "compute_s": 0.643908463, "download_s": 0.001694081, "total_s": 0.648914555},
+        "samples": [
+          {"upload_s": 0.003310241, "compute_s": 0.618670849, "download_s": 0.00132966, "total_s": 0.62331075},
+          {"upload_s": 0.002914351, "compute_s": 0.618678909, "download_s": 0.0012881, "total_s": 0.62288136},
+          {"upload_s": 0.00321574, "compute_s": 0.61865142, "download_s": 0.001364141, "total_s": 0.623231301},
+          {"upload_s": 0.00333377, "compute_s": 0.618672901, "download_s": 0.00136259, "total_s": 0.623369261},
+          {"upload_s": 0.003230281, "compute_s": 0.618761431, "download_s": 0.00128616, "total_s": 0.623277872},
+          {"upload_s": 0.003418221, "compute_s": 0.618707181, "download_s": 0.001329971, "total_s": 0.623455373},
+          {"upload_s": 0.003107871, "compute_s": 0.618663082, "download_s": 0.00120723, "total_s": 0.622978183},
+          {"upload_s": 0.00294393, "compute_s": 0.618718063, "download_s": 0.00121132, "total_s": 0.622873313},
+          {"upload_s": 0.003522941, "compute_s": 0.618714993, "download_s": 0.001285721, "total_s": 0.623523655}
+        ],
+        "free_bytes": [9832628224, 9759227904, 9616621568, 9616621568, 9616621568, 9616621568, 9616621568, 9616621568, 9616621568, 9616621568, 9616621568, 9616621568, 9616621568, 9616621568],
+        "process_mib": 360,
+        "sha256": "abc2f6ed3ebf3535a005e27d5ea4f990cd11256f34dcbcf6998fc5725584fe30",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 42, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 1.6298145055770874e-09, "peak": 0.002691311063244939, "max_over_peak": 6.055838464142472e-07, "relative_l2": 4.5845065721980524e-07, "component_max_abs": [1.0477378964424133e-09, 1.280568540096283e-09, 1.6298145055770874e-09]},
+          "G": {
+            "max_abs": 0.05879929366346914,
+            "peak": 113825.73355822219,
+            "max_over_peak": 5.165729385209113e-07,
+            "relative_l2": 4.7276280419608433e-07,
+            "component_max_abs": [[0.038946005566685926, 0.022999569097009953, 0.04627271567005664], [0.022999569097009953, 0.039514055839390494, 0.045687400714086834], [0.04627271567005664, 0.045687400714086834, 0.05879929366346914]]
+          },
+          "trace_over_peak": 2.0590686541028662e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.002691310830414295, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.0234375, "peak": 113825.703125, "max_over_peak": 2.0590692046296112e-07, "relative_l2": 8.40552081952834e-08, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0234375]]},
+          "trace_over_peak": 2.0590692046296112e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "1024x1024x16": {
+      "B": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00202334,
+        "first": {"upload_s": 0.012092942, "compute_s": 0.550579929, "download_s": 0.00166754, "total_s": 0.564340411},
+        "samples": [
+          {"upload_s": 0.012827733, "compute_s": 0.533530356, "download_s": 0.00091527, "total_s": 0.547273359},
+          {"upload_s": 0.012535013, "compute_s": 0.533576996, "download_s": 0.00096268, "total_s": 0.547074689},
+          {"upload_s": 0.012194853, "compute_s": 0.533558746, "download_s": 0.000909711, "total_s": 0.54666331},
+          {"upload_s": 0.011665553, "compute_s": 0.533479506, "download_s": 0.000823, "total_s": 0.545968059},
+          {"upload_s": 0.011983343, "compute_s": 0.533551658, "download_s": 0.00085837, "total_s": 0.546393371},
+          {"upload_s": 0.011614572, "compute_s": 0.533511728, "download_s": 0.00086104, "total_s": 0.54598734},
+          {"upload_s": 0.012875963, "compute_s": 0.533566728, "download_s": 0.00081135, "total_s": 0.547254041},
+          {"upload_s": 0.011673752, "compute_s": 0.533525239, "download_s": 0.00086243, "total_s": 0.546061421},
+          {"upload_s": 0.012290093, "compute_s": 0.533629509, "download_s": 0.00081883, "total_s": 0.546738432}
+        ],
+        "free_bytes": [9832628224, 9608232960, 9402712064, 9402712064, 9402712064, 9402712064, 9402712064, 9402712064, 9402712064, 9402712064, 9402712064, 9402712064, 9402712064, 9402712064],
+        "process_mib": 564,
+        "sha256": "bdd4953448b35cbe9de671fe28db39993555360a7979584f5ca6fecca42e061b",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 41, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 2.0954757928848267e-09, "peak": 0.0025392291136085987, "max_over_peak": 8.252409290892476e-07, "relative_l2": 5.143315584517146e-07, "component_max_abs": [1.3969838619232178e-09, 1.280568540096283e-09, 2.0954757928848267e-09]},
+          "passed": true
+        }
+      },
+      "G": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.001961151,
+        "first": {"upload_s": 0.012663403, "compute_s": 1.030162231, "download_s": 0.003882061, "total_s": 1.046707695},
+        "samples": [
+          {"upload_s": 0.012300683, "compute_s": 1.00877849, "download_s": 0.00234459, "total_s": 1.023423763},
+          {"upload_s": 0.012054093, "compute_s": 1.008680571, "download_s": 0.002483951, "total_s": 1.023218615},
+          {"upload_s": 0.012926123, "compute_s": 1.008753032, "download_s": 0.002599371, "total_s": 1.024278526},
+          {"upload_s": 0.012806073, "compute_s": 1.008655854, "download_s": 0.002473111, "total_s": 1.023935038},
+          {"upload_s": 0.012647883, "compute_s": 1.008738795, "download_s": 0.002563471, "total_s": 1.023950149},
+          {"upload_s": 0.012505413, "compute_s": 1.008643357, "download_s": 0.002863151, "total_s": 1.024011921},
+          {"upload_s": 0.012492573, "compute_s": 1.008700578, "download_s": 0.002604431, "total_s": 1.023797582},
+          {"upload_s": 0.012724933, "compute_s": 1.008610709, "download_s": 0.002307051, "total_s": 1.023642693},
+          {"upload_s": 0.012761313, "compute_s": 1.008726011, "download_s": 0.002361081, "total_s": 1.023848405}
+        ],
+        "free_bytes": [9832628224, 9583067136, 9339797504, 9339797504, 9339797504, 9339797504, 9339797504, 9339797504, 9339797504, 9339797504, 9339797504, 9339797504, 9339797504, 9339797504],
+        "process_mib": 624,
+        "sha256": "bdd4953448b35cbe9de671fe28db39993555360a7979584f5ca6fecca42e061b",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 44, "desktop_clients": 2},
+        "accuracy": {
+          "G": {
+            "max_abs": 0.07594818118377589,
+            "peak": 98000.11379919661,
+            "max_over_peak": 7.749805407307446e-07,
+            "relative_l2": 5.094848177198846e-07,
+            "component_max_abs": [[0.04595290064753499, 0.02486116320505971, 0.04548926861025393], [0.02486116320505971, 0.04851049811986741, 0.05113465749309398], [0.04548926861025393, 0.05113465749309398, 0.07594818118377589]]
+          },
+          "trace_over_peak": 3.985964759187885e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "joint": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.001898681,
+        "first": {"upload_s": 0.012684393, "compute_s": 1.5729870209999999, "download_s": 0.004323841, "total_s": 1.589995255},
+        "samples": [
+          {"upload_s": 0.010861493, "compute_s": 1.556983116, "download_s": 0.003115281, "total_s": 1.5709598900000001},
+          {"upload_s": 0.010399223, "compute_s": 1.55938953, "download_s": 0.003112781, "total_s": 1.572901534},
+          {"upload_s": 0.010465253, "compute_s": 1.5594378930000001, "download_s": 0.003044741, "total_s": 1.572947887},
+          {"upload_s": 0.010508623, "compute_s": 1.559413347, "download_s": 0.00304594, "total_s": 1.57296791},
+          {"upload_s": 0.010716833, "compute_s": 1.5594512900000002, "download_s": 0.003064021, "total_s": 1.5732321439999999},
+          {"upload_s": 0.010572373, "compute_s": 1.559359323, "download_s": 0.003104981, "total_s": 1.5730366770000002},
+          {"upload_s": 0.010691083, "compute_s": 1.5595167559999998, "download_s": 0.003103601, "total_s": 1.57331144},
+          {"upload_s": 0.010666383, "compute_s": 1.55938547, "download_s": 0.00308189, "total_s": 1.573133743},
+          {"upload_s": 0.010832033, "compute_s": 1.559509373, "download_s": 0.003089111, "total_s": 1.573430517}
+        ],
+        "free_bytes": [9832628224, 9570484224, 9270591488, 9270591488, 9270591488, 9270591488, 9270591488, 9270591488, 9270591488, 9270591488, 9270591488, 9270591488, 9270591488, 9270591488],
+        "process_mib": 690,
+        "sha256": "bdd4953448b35cbe9de671fe28db39993555360a7979584f5ca6fecca42e061b",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 45, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 2.0954757928848267e-09, "peak": 0.0025392291136085987, "max_over_peak": 8.252409290892476e-07, "relative_l2": 5.143315584517146e-07, "component_max_abs": [1.3969838619232178e-09, 1.280568540096283e-09, 2.0954757928848267e-09]},
+          "G": {
+            "max_abs": 0.07594818118377589,
+            "peak": 98000.11379919661,
+            "max_over_peak": 7.749805407307446e-07,
+            "relative_l2": 5.094848177198846e-07,
+            "component_max_abs": [[0.04595290064753499, 0.02486116320505971, 0.04548926861025393], [0.02486116320505971, 0.04851049811986741, 0.05113465749309398], [0.04548926861025393, 0.05113465749309398, 0.07594818118377589]]
+          },
+          "trace_over_peak": 3.985964759187885e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "split": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.00170368,
+        "first": {"upload_s": 0.011393453, "compute_s": 1.583595164, "download_s": 0.004228681, "total_s": 1.5992172980000001},
+        "samples": [
+          {"upload_s": 0.010780263, "compute_s": 1.566509088, "download_s": 0.003123342, "total_s": 1.580412693},
+          {"upload_s": 0.010731083, "compute_s": 1.566696501, "download_s": 0.003066061, "total_s": 1.580493645},
+          {"upload_s": 0.010556863, "compute_s": 1.566624985, "download_s": 0.003085001, "total_s": 1.580266849},
+          {"upload_s": 0.010791703, "compute_s": 1.566569608, "download_s": 0.003089671, "total_s": 1.580450982},
+          {"upload_s": 0.010592543, "compute_s": 1.566573532, "download_s": 0.003068231, "total_s": 1.580234306},
+          {"upload_s": 0.010260683, "compute_s": 1.566553554, "download_s": 0.003144521, "total_s": 1.579958758},
+          {"upload_s": 0.010436773, "compute_s": 1.566584797, "download_s": 0.003105241, "total_s": 1.580126811},
+          {"upload_s": 0.010435553, "compute_s": 1.566647991, "download_s": 0.003080771, "total_s": 1.580164315},
+          {"upload_s": 0.010521123, "compute_s": 1.566615173, "download_s": 0.003113241, "total_s": 1.580249537}
+        ],
+        "free_bytes": [9832628224, 9570484224, 9327214592, 9327214592, 9327214592, 9327214592, 9327214592, 9327214592, 9327214592, 9327214592, 9327214592, 9327214592, 9327214592, 9327214592],
+        "process_mib": 636,
+        "sha256": "bdd4953448b35cbe9de671fe28db39993555360a7979584f5ca6fecca42e061b",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 43, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 2.0954757928848267e-09, "peak": 0.0025392291136085987, "max_over_peak": 8.252409290892476e-07, "relative_l2": 5.143315584517146e-07, "component_max_abs": [1.3969838619232178e-09, 1.280568540096283e-09, 2.0954757928848267e-09]},
+          "G": {
+            "max_abs": 0.07594818118377589,
+            "peak": 98000.11379919661,
+            "max_over_peak": 7.749805407307446e-07,
+            "relative_l2": 5.094848177198846e-07,
+            "component_max_abs": [[0.04595290064753499, 0.02486116320505971, 0.04548926861025393], [0.02486116320505971, 0.04851049811986741, 0.05113465749309398], [0.04548926861025393, 0.05113465749309398, 0.07594818118377589]]
+          },
+          "trace_over_peak": 3.985964759187885e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.002539228182286024, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.0, "peak": 98000.0703125, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]},
+          "trace_over_peak": 3.985966527925801e-08,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      },
+      "separate": {
+        "device": "NVIDIA GeForce RTX 4070(11921MB), CUDA Driver 13.4, cc=8.9",
+        "ptx_cc": 89,
+        "plan_s": 0.0016712,
+        "first": {"upload_s": 0.011416564, "compute_s": 2.611801315, "download_s": 0.004265321, "total_s": 2.6274832},
+        "samples": [
+          {"upload_s": 0.010469033, "compute_s": 2.594911165, "download_s": 0.00310592, "total_s": 2.608486118},
+          {"upload_s": 0.010658243, "compute_s": 2.594856833, "download_s": 0.003091941, "total_s": 2.6086070169999998},
+          {"upload_s": 0.010596213, "compute_s": 2.594889831, "download_s": 0.003123811, "total_s": 2.608609855},
+          {"upload_s": 0.010895974, "compute_s": 2.594816509, "download_s": 0.003039241, "total_s": 2.608751724},
+          {"upload_s": 0.010582564, "compute_s": 2.594872817, "download_s": 0.003066141, "total_s": 2.608521522},
+          {"upload_s": 0.010543184, "compute_s": 2.594699215, "download_s": 0.003102261, "total_s": 2.60834466},
+          {"upload_s": 0.010506133, "compute_s": 2.594807543, "download_s": 0.003066352, "total_s": 2.608380028},
+          {"upload_s": 0.010415273, "compute_s": 2.5947254810000002, "download_s": 0.003102281, "total_s": 2.608243035},
+          {"upload_s": 0.010657804, "compute_s": 2.59737172, "download_s": 0.003102021, "total_s": 2.611131545}
+        ],
+        "free_bytes": [9832628224, 9570484224, 9364963328, 9364963328, 9364963328, 9364963328, 9364963328, 9364963328, 9364963328, 9364963328, 9364963328, 9364963328, 9364963328, 9364963328],
+        "process_mib": 600,
+        "sha256": "bdd4953448b35cbe9de671fe28db39993555360a7979584f5ca6fecca42e061b",
+        "before": {"name": "NVIDIA GeForce RTX 4070", "driver": "615.71.09", "total_mib": 12282, "free_mib": 9539, "temperature_C": 45, "desktop_clients": 2},
+        "accuracy": {
+          "B": {"max_abs": 2.0954757928848267e-09, "peak": 0.0025392291136085987, "max_over_peak": 8.252409290892476e-07, "relative_l2": 5.143315584517146e-07, "component_max_abs": [1.3969838619232178e-09, 1.280568540096283e-09, 2.0954757928848267e-09]},
+          "G": {
+            "max_abs": 0.07662379668909125,
+            "peak": 98000.11379919661,
+            "max_over_peak": 7.818745684938113e-07,
+            "relative_l2": 5.110970109298134e-07,
+            "component_max_abs": [[0.04595290064753499, 0.02486116320505971, 0.04548926861025393], [0.02486116320505971, 0.04851049811986741, 0.05113465749309398], [0.04548926861025393, 0.05113465749309398, 0.07662379668909125]]
+          },
+          "trace_over_peak": 2.9894735693909135e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        },
+        "vs_joint": {
+          "B": {"max_abs": 0.0, "peak": 0.002539228182286024, "max_over_peak": 0.0, "relative_l2": 0.0, "component_max_abs": [0.0, 0.0, 0.0]},
+          "G": {"max_abs": 0.03125, "peak": 98000.0703125, "max_over_peak": 3.188773222340641e-07, "relative_l2": 9.603657734341111e-08, "component_max_abs": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.03125]]},
+          "trace_over_peak": 2.989474895944351e-07,
+          "curl_over_peak": 0.0,
+          "passed": true
+        }
+      }
+    }
+  },
+  "mx3": "PASS"
+}

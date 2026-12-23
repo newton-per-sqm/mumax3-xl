@@ -138,6 +138,8 @@ The combined export shares the three forward transforms of the magnetization per
 
 For 1,024 × 1,024 pixels the combined calculation uses about 208 MiB of temporary FFT buffers, 48 MiB for the four output planes, up to 64 MiB for cached kernel spectra and additional space for `m_full` and the cuFFT plans. Changing the gap or mesh clears the cache. Saving the planes copies them to the host.
 
+The [CPU/GPU plane benchmark](benchmark/README.md) compares matched `M_full` arrays, checks every tensor entry and measures the effect of sharing transforms. Run `grainxl/benchmark/run.sh --quick` from the repository root on Manjaro with an RTX 4070. Omit `--quick` for the full scaling study and automatic plots.
+
 ## 5. Tests
 
 - `make test` covers 70,000 IDs, 3D grains, a brute-force comparison for unequal cell dimensions, direct summation versus FFT above and below the sample, independent Gauss–Legendre volume integration, the far field, cuboid subdivision and OVF2 input.

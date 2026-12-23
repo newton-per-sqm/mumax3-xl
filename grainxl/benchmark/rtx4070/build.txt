@@ -1,0 +1,20 @@
+go version go1.27.4-X:nodwarf5 linux/amd64
+gcc-15 (GCC) 15.3.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Sep_01_08:45:21_PDT_2026
+Cuda compilation tools, release 13.4, V13.4.92
+Build cuda_13.4.r13.4/compiler.38855100_0
+CUDA_CC=89 NVCC_CCBIN=/usr/bin/gcc-15
+0f2f3d5cd5a19a5f029544f8f306ef5f7458e83cf920f2502b66d19d91a286f2  cuda/conv_stray.go
+7ec1be6b5960831b1c3748367de686bb64bbeca06a66b87a85719dbc1996096e  cuda/stray.h
+ffacb0122ea1e99b5cbb0f8b346875b4e479854bb126d76575f6cc3d6dd67036  cuda/straykernel.cu
+0b1c0eb4d77acad44faaae2c0323b95efc9186d6b25bbd1cec3bd4e3731a35d7  cuda/straymul.cu
+4f74d3ddb4a39b649afece9c8ac5431a5fbb8a2a140b53cf88ebdd2966f953f5  cuda/straypad.cu
+4af64df47e49ea31b56e3d42012eec809f5e70b45ff34a4215aad7aaaff0c7b9  cuda/straypoint.cu
+151b6ae6d773db7667cdbb78e529156da1079c7f6dfe47d383f38a63b64ce2f7  engine/ext_stray.go
+94900d0368430c4c6963a7088837be20c4afb29d367ea16a8dd175a466e701ba  grainxl/benchmark/gpu.go
