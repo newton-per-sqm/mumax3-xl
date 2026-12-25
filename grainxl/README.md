@@ -136,7 +136,9 @@ The MX3 commands evaluate the cuboid field and its analytical derivatives in Flo
 
 The combined export shares the three forward transforms of the magnetization per layer and uses eight inverse transforms for the field and five independent gradients. In current-free vacuum, Gᵢⱼ = Gⱼᵢ and Gzz = −Gxx − Gyy determine the remaining entries. A single-column query evaluates each requested component directly.
 
-For 1,024 × 1,024 pixels the combined calculation uses about 208 MiB of temporary FFT buffers, 48 MiB for the four output planes, up to 64 MiB for cached kernel spectra and additional space for `m_full` and the cuFFT plans. Changing the gap or mesh clears the cache. Saving the planes copies them to the host.
+For 1,024 × 1,024 pixels the combined calculation uses about 208 MiB of temporary FFT buffers, 48 MiB for the four output planes and additional space for `m_full` and the cuFFT plans. The adaptive spectrum cache can retain **up to 4 GiB** by default. With 16 layers a fully cached joint call uses 3,843.75 MiB of spectra. This mainly benefits repeated evaluations at the same gap. Changing the gap or mesh clears the cache. Saving the planes copies them to the host.
+
+Set `MUMAX3_STRAY_CACHE_MIB=64` to cap cached spectra at 64 MiB or `MUMAX3_STRAY_CACHE_MIB=0` to stream every kernel, for example on one-off exports or before memory-intensive solver steps. [Cache policy, reserve and comparison tests](benchmark/CACHE.md).
 
 The [CPU/GPU plane benchmark](benchmark/README.md) compares matched `M_full` arrays, checks every tensor entry and measures the effect of sharing transforms. Run `grainxl/benchmark/run.sh --quick` from the repository root on Manjaro with an RTX 4070. Omit `--quick` for the full scaling study and automatic plots.
 

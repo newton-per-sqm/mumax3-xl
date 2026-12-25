@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -87,12 +88,15 @@ def integration(build, out):
             subprocess.run(cmd, check=True, cwd=work, stdout=log, stderr=subprocess.STDOUT)
 
 
-def measure(args, folder, case, ref, mode):
+def measure(args, folder, case, ref, mode, env=None):
     before = snapshot(args.reserve_mib)
     request = dict(case, mode=mode, warmups=args.warmups, repeats=args.repeats,
                    reserve=args.reserve_mib * MIB)
+    if env is None:
+        env = os.environ.copy()
+    env.setdefault("MUMAX3_STRAY_RESERVE_MIB", str(args.reserve_mib))
     raw = subprocess.check_output([args.build.resolve() / "stray-gpu"], cwd=folder,
-                                  input=json.dumps(request), text=True)
+                                  input=json.dumps(request), text=True, env=env)
     result = json.loads(raw)
     result["before"] = before
     path = folder / "planes.f32"

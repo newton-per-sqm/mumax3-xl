@@ -2,10 +2,12 @@ package cuda
 
 import (
 	"math"
+	"os"
 	"unsafe"
 
 	"github.com/mumax/3/cuda/cu"
 	"github.com/mumax/3/data"
+	"github.com/mumax/3/internal/straycache"
 	"github.com/mumax/3/util"
 )
 
@@ -17,38 +19,36 @@ type StrayConvolution struct {
 	forward                fft3DR2CPlan
 	inverse                fft3DC2RPlan
 	gap                    float64
-	kernels                map[strayKey]*data.Slice
+	cache                  *straycache.Cache
+	workspaceOutputs       int
 }
 
-type strayKey struct {
-	layer, i, j, k int
-}
+// StrayCacheStats reports resident spectra and cumulative kernel lookups.
+type StrayCacheStats = straycache.Stats
+
+func (c *StrayConvolution) CacheStats() StrayCacheStats { return c.cache.Stats() }
 
 func NewStrayConvolution(mesh *data.Mesh) *StrayConvolution {
 	n := mesh.Size()
 	pad := [3]int{2 * n[X], 2 * n[Y], 1}
 	spectrum := fftR2COutputSizeFloats(pad)
 	util.Argument(prod(spectrum) <= math.MaxInt32 && prod(n) <= math.MaxInt32)
+	cache := straycache.New(int64(prod(spectrum))*cu.SIZEOF_FLOAT32,
+		os.Getenv("MUMAX3_STRAY_CACHE_MIB"), os.Getenv("MUMAX3_STRAY_CACHE_ORDER"),
+		os.Getenv("MUMAX3_STRAY_RESERVE_MIB"))
 	return &StrayConvolution{
 		size: n, padded: pad, spectrum: spectrum, cell: mesh.CellSize(),
 		forward: newFFT3DR2C(pad[X], pad[Y], 1),
 		inverse: newFFT3DC2R(pad[X], pad[Y], 1),
-		kernels: make(map[strayKey]*data.Slice),
+		cache:   cache,
 	}
-}
-
-func (c *StrayConvolution) clearKernels() {
-	for _, kernel := range c.kernels {
-		kernel.Free()
-	}
-	clear(c.kernels)
 }
 
 func (c *StrayConvolution) Free() {
 	if c == nil {
 		return
 	}
-	c.clearKernels()
+	c.cache.Clear()
 	c.forward.Free()
 	c.inverse.Free()
 	cudaCtx.SetCurrent()
@@ -56,7 +56,7 @@ func (c *StrayConvolution) Free() {
 
 // Mixed derivatives commute. Sort the two field indices, or all three
 // gradient indices, so each distinct kernel needs only one forward FFT.
-func kernelIndices(i, j, k int) strayKey {
+func kernelIndices(i, j, k int) straycache.Key {
 	if i > j {
 		i, j = j, i
 	}
@@ -66,30 +66,42 @@ func kernelIndices(i, j, k int) strayKey {
 			i, j = j, i
 		}
 	}
-	return strayKey{i: i, j: j, k: k}
+	return straycache.Key{I: i, J: j, K: k}
 }
 
-func (c *StrayConvolution) kernel(key strayKey, real, scratch *data.Slice) *data.Slice {
-	if cached := c.kernels[key]; cached != nil {
-		return cached
+// Cache allocation is optional. MemAlloc normally terminates on OOM.
+// cuFFT overwrites the whole spectrum, so no initialization is needed.
+func (c *StrayConvolution) allocSpectra(count int) []*data.Slice {
+	stride := int64(prod(c.spectrum)) * cu.SIZEOF_FLOAT32
+	ptr, ok := cu.TryMemAlloc(int64(count) * stride)
+	if !ok {
+		return nil
+	}
+	views := make([]*data.Slice, count)
+	for i := range views {
+		addr := unsafe.Add(unsafe.Pointer(uintptr(ptr)), int64(i)*stride)
+		views[i] = data.SliceFromPtrs(c.spectrum, data.GPUMemory, []unsafe.Pointer{addr})
+	}
+	return views
+}
+
+func (c *StrayConvolution) kernel(key straycache.Key, real, scratch *data.Slice) *data.Slice {
+	output, hit := c.cache.Acquire(key)
+	if hit {
+		return output
+	}
+	if output == nil {
+		output = scratch
 	}
 
 	n, d := c.size, c.cell
-	z := c.gap - (float64(key.layer)+0.5)*d[Z]
+	z := c.gap - (float64(key.Layer)+0.5)*d[Z]
 	if c.gap > 0 {
-		z = c.gap + (float64(n[Z]-key.layer)-0.5)*d[Z]
+		z = c.gap + (float64(n[Z]-key.Layer)-0.5)*d[Z]
 	}
 	cfg := &config{Grid: cu.Dim3{X: divUp(2*n[X], 16), Y: divUp(2*n[Y], 8), Z: 1},
 		Block: cu.Dim3{X: 16, Y: 8, Z: 1}}
-	k_strayKernel_async(real.DevPtr(0), n[X], n[Y], d[X], d[Y], d[Z], z, key.i, key.j, key.k, cfg)
-	// Keep a bounded cache for a single height. Large meshes stream the
-	// remaining kernels through the same scratch spectrum.
-	const cacheBytes = 64 << 20
-	output := scratch
-	if (len(c.kernels)+1)*scratch.Len()*4 <= cacheBytes {
-		output = NewSlice(1, c.spectrum)
-		c.kernels[key] = output
-	}
+	k_strayKernel_async(real.DevPtr(0), n[X], n[Y], d[X], d[Y], d[Z], z, key.I, key.J, key.K, cfg)
 	c.forward.ExecAsync(real, output)
 	return output
 }
@@ -99,7 +111,7 @@ func (c *StrayConvolution) kernel(key strayKey, real, scratch *data.Slice) *data
 func (c *StrayConvolution) Exec(m *data.Slice, gap float64, dst [4]*data.Slice) {
 	util.Argument(m.Size() == c.size && m.NComp() == 3 && gap != 0 && !math.IsNaN(gap) && !math.IsInf(gap, 0))
 	if gap != c.gap {
-		c.clearKernels()
+		c.cache.Clear()
 		c.gap = gap
 	}
 	n := c.size
@@ -108,8 +120,8 @@ func (c *StrayConvolution) Exec(m *data.Slice, gap float64, dst [4]*data.Slice) 
 	// even when the kernel spectra do not fit in the cache.
 	type product struct{ src, dst int }
 	var outputs []*data.Slice
-	var keys []strayKey
-	products := make(map[strayKey][]product)
+	var keys []straycache.Key
+	products := make(map[straycache.Key][]product)
 	full := dst[1] != nil && dst[2] != nil && dst[3] != nil
 	for index, field := range dst {
 		if field == nil {
@@ -131,6 +143,14 @@ func (c *StrayConvolution) Exec(m *data.Slice, gap float64, dst [4]*data.Slice) 
 			outputs = append(outputs, field.Comp(i))
 		}
 	}
+	// Reclaim optional storage before a larger request needs more scratch.
+	if len(outputs) > c.workspaceOutputs && c.cache.Stats().Bytes > 0 {
+		free, _ := cu.MemGetInfo()
+		workspace := (int64(prod(c.padded)) + int64(4+len(outputs))*int64(prod(c.spectrum))) * cu.SIZEOF_FLOAT32
+		if free < workspace {
+			c.cache.Clear()
+		}
+	}
 	real := Buffer(1, c.padded)
 	defer Recycle(real)
 	scratch := Buffer(1, c.spectrum)
@@ -139,6 +159,11 @@ func (c *StrayConvolution) Exec(m *data.Slice, gap float64, dst [4]*data.Slice) 
 	defer Recycle(src)
 	sums := Buffer(len(outputs), c.spectrum)
 	defer Recycle(sums)
+	c.workspaceOutputs = max(c.workspaceOutputs, len(outputs))
+	if c.cache.NeedsCheck(keys, n[Z]) {
+		free, total := cu.MemGetInfo()
+		c.cache.Prepare(free, total, keys, n[Z], c.allocSpectra)
+	}
 	Zero(sums)
 	count := scratch.Len() / 2
 	for layer := 0; layer < n[Z]; layer++ {
@@ -148,7 +173,7 @@ func (c *StrayConvolution) Exec(m *data.Slice, gap float64, dst [4]*data.Slice) 
 		}
 		for _, key := range keys {
 			terms := products[key]
-			key.layer = layer
+			key.Layer = layer
 			kernel := c.kernel(key, real, scratch)
 			for _, term := range terms {
 				k_strayMul_async(sums.DevPtr(term.dst), kernel.DevPtr(0), src.DevPtr(term.src), count, make1DConf(count))

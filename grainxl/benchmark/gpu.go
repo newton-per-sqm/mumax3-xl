@@ -37,14 +37,16 @@ type sample struct {
 }
 
 type result struct {
-	Device  string   `json:"device"`
-	PTX     int      `json:"ptx_cc"`
-	Plan    float64  `json:"plan_s"`
-	First   sample   `json:"first"`
-	Samples []sample `json:"samples"`
-	Free    []int64  `json:"free_bytes"`
-	Process *int     `json:"process_mib"`
-	SHA256  string   `json:"sha256"`
+	FirstCache cuda.StrayCacheStats `json:"first_cache"`
+	Cache      cuda.StrayCacheStats `json:"cache"`
+	Device     string               `json:"device"`
+	PTX        int                  `json:"ptx_cc"`
+	Plan       float64              `json:"plan_s"`
+	First      sample               `json:"first"`
+	Samples    []sample             `json:"samples"`
+	Free       []int64              `json:"free_bytes"`
+	Process    *int                 `json:"process_mib"`
+	SHA256     string               `json:"sha256"`
 }
 
 func check(err error) {
@@ -149,12 +151,14 @@ func main() {
 		s := sample{t1.Sub(t0).Seconds(), t2.Sub(t1).Seconds(), t3.Sub(t2).Seconds(), t3.Sub(t0).Seconds()}
 		if i == 0 {
 			r.First = s
+			r.FirstCache = conv.CacheStats()
 		}
 		if i >= req.Warmups {
 			r.Samples = append(r.Samples, s)
 		}
 		snapshot()
 	}
+	r.Cache = conv.CacheStats()
 	r.Process = processMemory()
 	// Verify the actual device input, independently of the Python file hash.
 	h := sha256.New()

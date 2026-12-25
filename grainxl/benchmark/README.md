@@ -115,9 +115,11 @@ primarily tests sharing source FFTs. It also includes dispatch and buffer reuse.
 and the two vacuum identities Gᵢⱼ = Gⱼᵢ and Gzz = −Gxx − Gyy. The separate calls
 compute every column directly. Ratios above one favour the joint call.
 
-The single-height spectrum cache is limited to 64 MiB per convolution. One spectrum
+The [23 December baseline](rtx4070/README.md) limited the single-height spectrum
+cache to 64 MiB per convolution. The current [adaptive cache](CACHE.md) can retain
+more spectra and prioritizes field kernels when space is limited. One spectrum
 occupies 8 × (Nx + 1) × 2Ny bytes. A joint call uses 6 distinct field and 9 distinct
-gradient spectra per layer. At 128² × 16 all 240 fit. At 256² × 16 only 63 fit
+gradient spectra per layer. With 64 MiB, at 128² × 16 all 240 fit. At 256² × 16 only 63 fit
 and at 1024² × 16 only 3 fit. Uncached kernels are regenerated on every iteration.
 This changes the cost of scaling even at fixed layer count.
 

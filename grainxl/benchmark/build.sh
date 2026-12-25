@@ -22,7 +22,7 @@ cd "$work"
     "$CC" --version
     "$CUDA_HOME/bin/nvcc" --version
     echo "CUDA_CC=$CUDA_CC NVCC_CCBIN=$NVCC_CCBIN"
-    sha256sum cuda/{conv_stray.go,stray.h,stray*.cu} engine/ext_stray.go grainxl/benchmark/gpu.go
+    sha256sum cuda/{conv_stray.go,stray.h,stray*.cu} cuda/cu/memory.go internal/straycache/cache.go engine/ext_stray.go grainxl/benchmark/gpu.go
 } > "$out/build.txt"
 make -C cuda -j2 wrappers NVCC_COMPATIBILITY_FLAGS=-std=c++17
 go build -o "$out/stray-gpu" ./grainxl/benchmark

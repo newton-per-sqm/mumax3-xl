@@ -14,12 +14,25 @@ type DevicePtr uintptr
 
 // Allocates a number of bytes of device memory.
 func MemAlloc(bytes int64) DevicePtr {
+	ptr, ok := TryMemAlloc(bytes)
+	if !ok {
+		panic(ERROR_OUT_OF_MEMORY)
+	}
+	return ptr
+}
+
+// TryMemAlloc permits an optional allocation to fall back on OOM.
+// Other driver errors, including asynchronous errors, must propagate.
+func TryMemAlloc(bytes int64) (DevicePtr, bool) {
 	var devptr C.CUdeviceptr
 	err := Result(C.cuMemAlloc(&devptr, C.size_t(bytes)))
+	if err == ERROR_OUT_OF_MEMORY {
+		return 0, false
+	}
 	if err != SUCCESS {
 		panic(err)
 	}
-	return DevicePtr(devptr)
+	return DevicePtr(devptr), true
 }
 
 // Frees device memory allocated by MemAlloc().
